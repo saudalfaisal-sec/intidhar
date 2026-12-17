@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>توزيع حصص الانتظار</title>
+<meta name="claude:search" content="أداة لتوزيع حصص الانتظار عند غياب معلم في مدرسة ثانوية. تختار المعلم الغائب واليوم فتظهر حصصه وتحت كل حصة المعلمون المتاحون مرتبين حسب العدالة وعدد الحصص، مع سجل أسبوعي ونص جاهز للواتساب. واجهة عربية بخلفية خضراء داكنة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#00463c;--lime:#e6f5c8;--co:#ff6f59;--bg:light-dark(#ffffff,#0b1f1b);--ink:light-dark(#10231f,#e9f2ee);--mut:light-dark(#5d6f6a,#9fb3ad);--line:light-dark(#dfe7e4,#22403a);--card:light-dark(#f4f8f6,#12302a)}
+:root{--hbg:var(--g);--hink:#fff;--hsub:var(--lime);--g2:#0b3a32;--g3:#2f6d62;--sbc:#7fb7a9;--pbg:var(--lime);--pink:var(--g)}
+:root[data-skin=blue]{--g:#2f5fae;--lime:#e4eefc;--co:#f08a4b;--hbg:light-dark(#e8f0fc,#14233d);--hink:light-dark(#1b3563,#e6edf9);--hsub:light-dark(#4f6d9c,#a9bde0);--g2:light-dark(#ffffff,#1c2f50);--g3:light-dark(#c3d4ee,#334d78);--sbc:#b7cdee;--pbg:#2f5fae;--pink:#fff;--bg:light-dark(#f8fbff,#0f1a2e);--ink:light-dark(#1d2a42,#e6edf9);--mut:light-dark(#66748e,#a3b0c9);--line:light-dark(#e1e9f5,#22365a);--card:light-dark(#f0f5fc,#152643)}
+:root[data-skin=beige]{--g:#8a6a45;--lime:#f3e9d6;--co:#d27a50;--hbg:light-dark(#f6efe2,#2a2118);--hink:light-dark(#4a3825,#f3e9d6);--hsub:light-dark(#8a7155,#d9c29a);--g2:light-dark(#fffdf8,#3a2e22);--g3:light-dark(#e2d4bb,#5c4a35);--sbc:#e3d1b2;--pbg:#8a6a45;--pink:#fff;--bg:light-dark(#fdfaf4,#1c1712);--ink:light-dark(#3a2d20,#f1e8d8);--mut:light-dark(#857560,#bfae95);--line:light-dark(#ece2d0,#3d3226);--card:light-dark(#f8f2e7,#261f18)}
+:root[data-theme=light]{color-scheme:light}:root[data-skin=blue],:root[data-skin=beige]{color-scheme:light!important}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 14px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#login{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px}#login[hidden]{display:none}
+#login form{width:min(380px,100%);display:grid;gap:12px;border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card)}
+#login h2{margin:0;font-size:24px}
+#login input{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+#login button{background:var(--g);color:#fff;border-color:var(--g);font-weight:700}
+#lerr{color:var(--co);min-height:1.4em;margin:0;font-size:14px}
+</style>
+<div id="login"><form id="lform"><h2>توزيع حصص الانتظار</h2><p class="fine" style="margin:0">سجّل الدخول للمتابعة</p><input id="lemail" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="اسم المستخدم" required aria-label="اسم المستخدم" dir="ltr"><input id="lpass" type="password" autocomplete="current-password" placeholder="كلمة المرور" required aria-label="كلمة المرور" dir="ltr"><button type="submit" id="lbtn">دخول</button><p id="lerr" role="alert"></p></form></div>
+<style>
+header{background:var(--hbg);color:var(--hink);padding:22px 0 18px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.1;margin:0 0 4px;font-weight:700}
+.sub{color:var(--hsub);margin:0;font-size:15px}
+.ctl{display:grid;gap:12px;margin-top:16px;grid-template-columns:minmax(0,1fr)}
+.days{display:flex;gap:6px;flex-wrap:wrap}
+.days button{background:transparent;color:var(--hink);border-color:var(--g3);flex:1 1 0;padding:0 4px;font-size:15px}
+.days button[aria-pressed=true]{background:var(--pbg);color:var(--pink);border-color:var(--pbg);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row label{color:var(--hsub);font-size:14px}
+input[type=date],#q{min-height:44px;border-radius:10px;border:1px solid var(--g3);background:var(--g2);color:var(--hink);padding:0 12px;font-size:16px}
+#q{flex:1 1 220px}
+.hp{display:inline-flex;gap:4px;flex-wrap:wrap}
+.hp select{min-height:44px;border-radius:10px;border:1px solid var(--g3);background:var(--g2);color:var(--hink);padding:0 6px;font-size:16px}
+.ts .hp select{background:var(--bg);color:var(--ink);border-color:var(--line);min-height:40px}
+.nav{min-height:44px;background:var(--g2);color:var(--hink);border-color:var(--g3);padding:0 12px;font-size:16px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.skins{display:flex;gap:8px;flex:none;padding-top:6px}
+.skins button{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;border:2px solid var(--hink)}
+.skins button[aria-pressed=true]{outline:3px solid var(--co);outline-offset:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--co);color:#2a0d07;border:0;font-weight:700;min-height:38px;border-radius:999px;padding:0 14px}
+.sug{display:flex;gap:6px;flex-wrap:wrap}
+.sug button{background:var(--g2);color:var(--hink);border-color:var(--g3);min-height:38px;font-size:15px}
+.note{font-size:13px;color:var(--hsub);opacity:.85;margin:0}
+</style>
+<header>
+<div class="wrap">
+<div class="hd"><h1>توزيع حصص الانتظار</h1><div class="skins" role="group" aria-label="الألوان"><button type="button" data-skin="green" style="background:#00463c" aria-label="أخضر"></button><button type="button" data-skin="blue" style="background:#bcd3f3" aria-label="أزرق"></button><button type="button" data-skin="beige" style="background:#efe3cc" aria-label="بيج"></button></div></div>
+<p class="sub">ثانوية الأمير سعود الفيصل · اختر اليوم والمعلم الغائب</p>
+<div class="ctl">
+<div class="row"><label>التاريخ</label><span class="hp" id="hdt"></span></div><div class="row"><button type="button" class="nav" data-nav="-1" aria-label="اليوم السابق">› السابق</button><button type="button" class="nav" data-nav="0">اليوم</button><button type="button" class="nav" data-nav="1" aria-label="اليوم التالي">التالي ‹</button><span class="note" id="gnote"></span></div><span id="dayname" class="note"></span>
+<div class="days" id="days"></div>
+<div class="row"><input id="q" placeholder="اكتب اسم المعلم الغائب…" autocomplete="off" aria-label="بحث عن معلم"></div>
+<div class="sug" id="sug"></div>
+<div class="chips" id="abs"></div>
+</div>
+</div>
+</header>
+
+<style>
+main{padding:18px 0 40px}
+.empty{color:var(--mut);padding:30px 0;text-align:center}
+.tch{margin:0 0 22px}
+.tch h2{font-size:22px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tch h2 small{font-size:14px;color:var(--mut);font-weight:400}
+.per{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--card)}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ph b{font-size:18px}
+.cls{background:var(--g);color:#fff;border-radius:8px;padding:2px 10px;font-weight:700}
+.done{background:var(--lime);color:var(--g);border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
+.done button{min-height:36px;background:transparent;border-color:var(--g);color:var(--g);font-weight:400}
+.cands{display:grid;gap:6px}
+.cand{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:start;width:100%;padding:8px 12px;background:var(--bg)}
+.cand:first-child{border-color:var(--g);border-width:2px}
+.cand .nm{font-weight:700}
+.tags{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:13px;border-radius:6px;padding:1px 7px;background:var(--line);white-space:nowrap}
+.tag.good{background:#cdebbf;color:#123d12}
+.tag.heavy{background:#ffe2a8;color:#5c3a00;font-weight:700}.nm.hv{color:#b26a00}
+.tag.warn{background:#ffd9d2;color:#6b1a0c}
+.strip{display:flex;gap:3px;margin-top:8px;width:100%}
+.strip span{flex:1 1 0;height:28px;border-radius:6px;background:var(--line);font-size:12px;line-height:28px;white-space:nowrap;overflow:hidden;text-align:center;color:var(--mut)}
+.strip span.on{background:var(--g);color:#fff}
+.strip span.sb{background:var(--sbc);color:#062b24}
+.strip span.cur{outline:2px solid var(--co);outline-offset:1px;background:var(--bg);color:var(--co);font-weight:700}
+.cand{flex-wrap:wrap}.cand .top{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:0 0 12px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:4px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 14px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.flt b{font-size:15px;margin-inline-end:4px}
+.flt button{min-height:38px;font-size:14px;border-radius:999px;padding:0 12px;background:var(--bg)}
+.flt button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.flt select{min-height:38px;border-radius:999px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
+.flt .reset{border-style:dashed}
+.more{min-height:36px;font-size:14px;margin-top:6px;background:transparent}
+</style>
+<main class="wrap">
+<div id="flt"></div><div id="out"><p class="empty">اختر معلماً غائباً من الأعلى لتظهر حصصه والبدلاء المتاحون.</p></div>
+
+<style>
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0;display:none}
+.bar .wrap{display:flex;gap:8px;flex-wrap:wrap}
+.bar button{flex:1 1 160px;font-weight:700}
+#copy{background:var(--g);color:#fff;border-color:var(--g)}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:15px}
+h3{font-size:20px;margin:30px 0 8px}
+.tally{display:grid;gap:4px}
+.tr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:15px}
+.tr i{display:block;height:12px;border-radius:6px;background:var(--co)}
+.tr span:last-child{text-align:end;font-weight:700}
+.tabs{display:flex;gap:6px;margin:0 0 10px}.tabs button{flex:1 1 0}.tabs button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g);font-weight:700}
+.ts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:10px}
+.ts input{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:16px}
+details{margin-top:24px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+.exl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.exl label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:15px}
+.fine{font-size:13px;color:var(--mut)}
+</style>
+<section id="msgsec" style="display:none"><h3>رسالة الواتساب</h3><pre id="msg"></pre></section>
+<h3>إحصائية الانتظار</h3>
+<div class="tabs"><button type="button" data-tab="w" aria-pressed="true">هذا الأسبوع</button><button type="button" data-tab="t" aria-pressed="false">الترم</button></div>
+<div class="tally" id="tally"></div>
+<p class="fine" id="tallynote"></p>
+<div class="ts"><label>بداية الترم</label><span class="hp" id="hts"></span></div>
+<details><summary>معلمون مستثنون من الانتظار</summary><p class="fine">من تختاره هنا لا يظهر في قوائم البدلاء (تكليف، ظرف خاص…).</p><div class="exl" id="exl"></div></details>
+<details id="impbox"><summary>استيراد الجدول</summary><p class="fine">ارفع ملف الجدول (schedule.json) لتحديثه لكل المستخدمين.</p><input type="file" id="impf" accept=".json,application/json"><p class="fine" id="impmsg"></p></details>
+<details><summary>عن البيانات</summary><p class="fine">نسخة تجريبية: الجدول مفرّغ من صورة الجدول العام المعلّق، وقد تحتوي بعض الخانات أخطاء قراءة. الحصة السابعة يوم الخميس مقصوصة من الصورة فلا تُحسب. التحقق: لا يوجد فصل مسند لمعلمين اثنين في نفس الحصة. ترتيب البدلاء: الأقل انتظاراً هذا الأسبوع ثم في الترم، ثم الأقل حصصاً اليوم، مع تجنّب أربع حصص متتالية وتقديم من يدرّس نفس الفصل. ويُقدَّم من لديه حصة قريبة من الحصة المطلوبة قبلها أو بعدها.</p><p class="fine" id="dbnote"></p></details>
+</main>
+<div class="bar" id="bar"><div class="wrap"><button id="copy">نسخ رسالة الواتساب</button><button id="clr">مسح غياب اليوم</button><button id="logout" type="button" style="flex:0 1 auto">خروج</button></div></div>
+
+<script>
+{
+window.fbStore=window.fbStore||new Promise(r=>window._fbResolve=r);
+let T=[];
+function loadSched(raw){T=raw.map(([n,d])=>({n,s:d.map(x=>x.split('|'))}));T.forEach(t=>t.w=t.s.reduce((a,d)=>a+d.filter(Boolean).length,0))}
+const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
+const NP=[7,7,6,6,6];
+const PN=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة'];
+const ar=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clsTxt=c=>c.includes('/')?ar(c):ar(c[0])+' '+({د:'إداري',ش:'شرعي',خ:'خاص'}[c[1]]||c[1]);
+const $=i=>document.getElementById(i);
+const HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'});
+const HM=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+const parseG=x=>{const[a,b,c]=x.split('-').map(Number);return new Date(a,b-1,c)};
+const toH=x=>{const o={};for(const q of HF.formatToParts(typeof x==='string'?parseG(x):x))o[q.type]=+q.value;return[o.year,o.month,o.day]};
+function fromH(y,m,d){const r=new Date();const[hy,hm,hd]=toH(r);const base=new Date(r.getFullYear(),r.getMonth(),r.getDate()+Math.round((y-hy)*354.367+(m-hm)*29.53+(d-hd)));let best=null;for(let dd=d;dd>=Math.min(d,27)&&!best;dd--)for(let k=-4;k<=4;k++){const t=new Date(base);t.setDate(base.getDate()+k);const[a,b,c]=toH(t);if(a===y&&b===m&&c===dd){best=t;break}}return best}
+const fd=x=>{const[y,m,d]=toH(x);return ar(d)+' '+HM[m-1]+' '+ar(y)+'هـ'};
+function hpick(el,val,on){const[y,m,d]=toH(val);el.innerHTML=`<select aria-label="اليوم">${Array.from({length:30},(_,i)=>`<option value="${i+1}" ${i+1===d?'selected':''}>${ar(i+1)}</option>`).join('')}</select><select aria-label="الشهر">${HM.map((n,i)=>`<option value="${i+1}" ${i+1===m?'selected':''}>${n}</option>`).join('')}</select><select aria-label="السنة">${[y-1,y,y+1].map(n=>`<option value="${n}" ${n===y?'selected':''}>${ar(n)}</option>`).join('')}</select>`;el.onchange=()=>{const v=[...el.querySelectorAll('select')].map(s=>+s.value);const g=fromH(v[2],v[1],v[0]);if(g)on(ymd(g))}}
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+
+// state
+let S={date:'',day:0,absent:{},subs:{},exempt:[],termStart:'2026-08-23',tab:'w'};
+// subs: key `${date}|${absentName}|${p}` -> {date,absent,p,cls,sub}
+let db=null;
+const LS='ihtiyat-v1';
+function lsLoad(){try{const j=JSON.parse(localStorage.getItem(LS)||'{}');S.absent=j.absent||{};S.subs=j.subs||{};S.exempt=j.exempt||[];if(j.termStart)S.termStart=j.termStart}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify({absent:S.absent,subs:S.subs,exempt:S.exempt,termStart:S.termStart}))}catch(e){}}
+const did=k=>k.replace(/[^\w\u0600-\u06FF-]/g,'_');
+
+async function saveSub(k,v){
+  if(v)S.subs[k]=v;else delete S.subs[k];
+  lsSave();render();
+  if(db){try{const ref=db.doc('subs/'+did(k));v?await ref.set(v):await ref.delete()}catch(e){}}
+}
+async function saveAbsent(){
+  lsSave();
+  if(db){try{await db.doc('absent/'+S.date).set({names:S.absent[S.date]||[]})}catch(e){}}
+}
+async function saveExempt(){
+  lsSave();
+  if(db){try{await db.doc('settings/main').set({exempt:S.exempt,termStart:S.termStart})}catch(e){}}
+}
+
+function weekRange(ds){const d=parse(ds);const s=new Date(d);s.setDate(d.getDate()-d.getDay());const e=new Date(s);e.setDate(s.getDate()+4);return[ymd(s),ymd(e)]}
+function subsCount(name,from,to){let n=0;for(const v of Object.values(S.subs))if(v.sub===name&&v.date>=from&&v.date<=to)n++;return n}
+
+function setDate(ds){
+  let d=parse(ds),g=d.getDay(),note='';
+  if(g>4){d.setDate(d.getDate()+(7-g));note='انتقلنا إلى الأحد القادم';}
+  S.date=ymd(d);S.day=d.getDay();hpick($('hdt'),S.date,setDate);$('gnote').textContent='الموافق '+ar(S.date.split('-').reverse().join('/'))+'م';$('dayname').textContent=note;
+  render();
+}
+
+function candidates(abs,p,cls){
+  const d=S.day,today=S.date,[wf,wt]=weekRange(today);
+  const absent=new Set(S.absent[today]||[]);
+  const taken=new Set(Object.values(S.subs).filter(v=>v.date===today&&v.p===p).map(v=>v.sub));
+  const out=[];
+  const LP=NP[d]-1;
+  for(const t of T){
+    if(absent.has(t.n)||S.exempt.includes(t.n)||taken.has(t.n))continue;
+    const row=t.s[d];
+    if(row[p])continue;
+    const load=row.filter(Boolean).length;
+    if(!load)continue;
+    const tsub=Object.values(S.subs).filter(v=>v.date===today&&v.sub===t.n).length;
+    const wk=subsCount(t.n,wf,wt),tm=subsCount(t.n,S.termStart,'9999-12-31');
+    const busy=i=>i>=0&&i<NP[d]&&(row[i]||Object.values(S.subs).some(v=>v.date===today&&v.sub===t.n&&v.p===i));
+    let run=1,i=p-1;while(busy(i)){run++;i--}i=p+1;while(busy(i)){run++;i++}
+    let near=9;for(let i=0;i<NP[d];i++)if(i!==p&&busy(i))near=Math.min(near,Math.abs(i-p));
+    const same=t.s.some(dd=>dd.includes(cls));const lp=(LP>p&&row[LP]===cls)?LP:-1;
+    let sc=-10*wk-6*(load+tsub)+(same?12:0)-(run>=4?40:run===3?12:0)-5*(near-1)-3*tm+(lp>=0?20:0);
+    out.push({lp,near,tm,n:t.n,load,tsub,wk,run,same,sc,w:t.w,strip:stripOf(t,d,p)});
+  }
+  return out.sort((a,b)=>b.sc-a.sc||a.n.localeCompare(b.n,'ar'));
+}
+
+function stripOf(t,d,p){const today=S.date;let h='';for(let i=0;i<NP[d];i++){const c=t.s[d][i];const sb=Object.values(S.subs).find(v=>v.date===today&&v.sub===t.n&&v.p===i);if(i===p)h+=`<span class="cur">${ar(i+1)}</span>`;else if(c)h+=`<span class="on">${ar(c)}</span>`;else if(sb)h+=`<span class="sb">انتظ</span>`;else h+=`<span>${ar(i+1)}</span>`}return `<div class="strip" aria-label="جدول اليوم">${h}</div>`}
+const FL=[['last','تقديم حصة'],['adj','حصة ملاصقة'],['same','يدرّس الفصل'],['norun','بدون ٣ متتالية'],['nowk','بلا انتظار هذا الأسبوع']];
+let F={};try{F=JSON.parse(localStorage.getItem(LS+'-flt')||'{}')}catch(_){}if(F.wmax===undefined)F.wmax=20;delete F.light;
+const saveF=()=>{try{localStorage.setItem(LS+'-flt',JSON.stringify(F))}catch(_){}};
+const nF=()=>FL.filter(([k])=>F[k]).length+(F.max?1:0)+(F.wmax?1:0);
+function pass(x,c){if(F.wmax&&x.w>=F.wmax&&x.lp<0)return false;if(F.adj&&x.near!==1)return false;if(F.same&&!x.same)return false;if(F.last&&x.lp<0)return false;if(F.norun&&x.run>=3)return false;if(F.nowk&&x.wk)return false;if(F.max&&x.load+x.tsub>F.max)return false;return true}
+function fltBar(){return `<div class="flt" role="group" aria-label="فلاتر البدلاء"><b>فلاتر:</b>`+FL.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${!!F[k]}">${l}</button>`).join('')+`<select id="fwmax" aria-label="حد حصص الأسبوع"><option value="0">كل الأنصبة</option>${[16,18,20,22].map(n=>`<option value="${n}" ${F.wmax==n?'selected':''}>أقل من ${ar(n)} بالأسبوع</option>`).join('')}</select><select id="fmax" aria-label="حد حصص اليوم"><option value="">كل حصص اليوم</option>${[2,3,4].map(n=>`<option value="${n}" ${F.max==n?'selected':''}>${ar(n)} حصص اليوم أو أقل</option>`).join('')}</select>${nF()?`<button type="button" class="reset" data-freset="1">إلغاء الفلاتر</button>`:''}</div>`}
+const shown={};
+const legend=`<p class="legend"><span><i style="background:var(--g)"></i>حصة في جدوله</span><span><i style="background:var(--sbc)"></i>انتظار اليوم</span><span><i style="outline:2px solid var(--co);background:transparent"></i>الحصة المطلوبة</span></p>`;
+function render(){
+  const d=S.day,date=S.date;
+  $('days').innerHTML=DN.map((n,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===d}">${n}</button>`).join('');
+  const abs=S.absent[date]||[];
+  $('abs').innerHTML=abs.map(n=>`<button type="button" class="chip" data-rm="${esc(n)}" aria-label="إزالة ${esc(n)}">${esc(n)} ✕</button>`).join('');
+  const out=$('out');
+  $('flt').innerHTML=abs.length?fltBar():'';
+  if(!abs.length){out.innerHTML='<p class="empty">اختر معلماً غائباً من الأعلى لتظهر حصصه والبدلاء المتاحون.</p>';$('bar').style.display='none';$('msgsec').style.display='none'}
+  else{
+    out.innerHTML=abs.map(n=>{
+      const t=T.find(x=>x.n===n);const row=t.s[d];
+      const ps=row.map((c,p)=>[c,p]).filter(([c,p])=>c&&p<NP[d]);
+      if(!ps.length)return `<section class="tch"><h2>${esc(n)}<small>لا حصص له يوم ${DN[d]}</small></h2></section>`;
+      return (n===abs[0]?legend:'')+`<section class="tch"><h2>${esc(n)}<small>${ar(ps.length)} حصص يوم ${DN[d]} · ${ar(t.w)} حصة بالأسبوع</small></h2>`+ps.map(([c,p])=>{
+        const k=`${date}|${n}|${p}`,v=S.subs[k];
+        let body;
+        if(v)body=`<div class="done"><span>البديل: ${esc(v.sub)}${v.last>=0?` · تقديم ${PN[v.last]}`:''}</span><button type="button" data-un="${esc(k)}">تغيير</button></div>`;
+        else{
+          const all=candidates(n,p,c),cs=all.filter(x=>pass(x,c)),hid=all.length-cs.length,lim=shown[k]?cs.length:5;
+          body=`<div class="cands">`+cs.slice(0,lim).map(x=>`<button type="button" class="cand" data-k="${esc(k)}" data-s="${esc(x.n)}" data-p="${p}" data-c="${esc(c)}" data-l="${x.lp}"><span class="top"><span class="nm${x.w>=20?' hv':''}">${esc(x.n)}</span><span class="tags">${x.near===1?'<span class="tag good">حصة ملاصقة</span>':''}<span class="tag${x.w>=20?' heavy':''}">${ar(x.w)} بالأسبوع</span>${x.lp>=0?`<span class="tag good">${PN[x.lp].replace('ال','').replace('ة','ة')}</span>`:x.same?'<span class="tag good">يدرّس الفصل</span>':''}<span class="tag">${ar(x.load+x.tsub)} اليوم</span><span class="tag${x.wk?' warn':''}">${ar(x.wk)} انتظار هذا الأسبوع</span><span class="tag">${ar(x.tm)} انتظار بالترم</span>${x.run>=3?`<span class="tag warn">${ar(x.run)} متتالية</span>`:''}</span></span>${x.strip}</button>`).join('')+`</div>`+
+          (cs.length>lim?`<button type="button" class="more" data-more="${esc(k)}">عرض الكل (${ar(cs.length)})</button>`:'')+(cs.length?'':`<p class="fine">${all.length?'لا أحد يطابق الفلاتر.':'لا يوجد معلم متاح في هذه الحصة.'}</p>`)+(hid?`<p class="fine">أخفت الفلاتر ${ar(hid)} معلم. <button type="button" class="more" data-freset="1">إلغاء الفلاتر</button></p>`:'');
+        }
+        return `<div class="per"><div class="ph"><b>الحصة ${PN[p]}</b><span class="cls">${clsTxt(c)}</span></div>${body}</div>`;
+      }).join('')+`</section>`;
+    }).join('');
+    $('bar').style.display='block';
+    const m=msg();$('msg').textContent=m;$('msgsec').style.display=m?'block':'none';
+  }
+  // tally
+  const[wf0,wt0]=weekRange(date);const tw=S.tab==='w';const wf=tw?wf0:S.termStart,wt=tw?wt0:'9999-12-31';
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===S.tab));hpick($('hts'),S.termStart,v=>{S.termStart=v;saveExempt();render()});
+  const cnt={};for(const v of Object.values(S.subs))if(v.date>=wf&&v.date<=wt)cnt[v.sub]=(cnt[v.sub]||0)+1;
+  const arr=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...arr.map(a=>a[1]));
+  $('tally').innerHTML=arr.length?arr.map(([n,c])=>`<div class="tr"><span>${esc(n)}</span><i style="width:${c/mx*100}%"></i><span>${ar(c)}</span></div>`).join(''):`<p class="fine">لا توجد حصص انتظار مسجلة ${tw?'هذا الأسبوع':'في هذا الترم'}.</p>`;
+  const tot=arr.reduce((a,x)=>a+x[1],0),zero=T.length-arr.length-S.exempt.filter(n=>!cnt[n]).length;
+  $('tallynote').textContent=(tw?`من ${fd(wf0)} إلى ${fd(wt0)}`:`منذ ${fd(S.termStart)}`)+` · المجموع ${ar(tot)} حصة · ${ar(Math.max(0,zero))} معلم بلا انتظار`;
+  $('exl').innerHTML=T.map((t,i)=>`<label><input type="checkbox" data-ex="${i}" ${S.exempt.includes(t.n)?'checked':''}>${esc(t.n)}</label>`).join('');
+}
+
+function msg(){
+  const date=S.date,d=S.day;const lines=[];
+  for(const n of S.absent[date]||[]){
+    const t=T.find(x=>x.n===n);
+    t.s[d].forEach((c,p)=>{if(!c||p>=NP[d])return;const v=S.subs[`${date}|${n}|${p}`];lines.push({p,txt:`الحصة ${PN[p]} – ${clsTxt(c)}: ${v?'أ. '+v.sub+(v.last>=0&&v.last!==undefined?` (تقديم ${PN[v.last]})`:''):'(لم يحدد)'}`})});
+  }
+  if(!lines.length)return'';
+  lines.sort((a,b)=>a.p-b.p);
+  return `حصص الانتظار ليوم ${DN[d]} ${fd(date)}\n\n`+lines.map(l=>l.txt).join('\n');
+}
+
+function suggest(){
+  const q=$('q').value.trim();const abs=S.absent[S.date]||[];
+  if(!q){$('sug').innerHTML='';return}
+  const m=T.filter(t=>t.n.includes(q)&&!abs.includes(t.n)).slice(0,8);
+  $('sug').innerHTML=m.map(t=>`<button type="button" data-add="${esc(t.n)}">${esc(t.n)}</button>`).join('')||'<span class="note">لا يوجد اسم مطابق</span>';
+}
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button,input[data-ex]');if(!b)return;
+  if(b.dataset.d){const x=parse(S.date);x.setDate(x.getDate()-x.getDay()+(+b.dataset.d));setDate(ymd(x))}
+  else if(b.dataset.add){const a=S.absent[S.date]=S.absent[S.date]||[];a.push(b.dataset.add);$('q').value='';suggest();render();saveAbsent()}
+  else if(b.dataset.rm){S.absent[S.date]=(S.absent[S.date]||[]).filter(n=>n!==b.dataset.rm);render();saveAbsent()}
+  else if(b.dataset.k){saveSub(b.dataset.k,{date:S.date,absent:b.dataset.k.split('|')[1],p:+b.dataset.p,cls:b.dataset.c,sub:b.dataset.s,last:+b.dataset.l})}
+  else if(b.dataset.un){saveSub(b.dataset.un,null)}
+  else if(b.dataset.skin){skin(b.dataset.skin)}
+  else if(b.dataset.f){F[b.dataset.f]=!F[b.dataset.f];saveF();render()}
+  else if(b.dataset.freset){F={wmax:0};saveF();render()}
+  else if(b.dataset.nav!==undefined){const n=+b.dataset.nav;if(!n)setDate(ymd(new Date()));else{const x=parseG(S.date);do{x.setDate(x.getDate()+n)}while(x.getDay()>4);setDate(ymd(x))}}
+  else if(b.dataset.tab){S.tab=b.dataset.tab;render()}
+  else if(b.dataset.more){shown[b.dataset.more]=1;render()}
+  else if(b.dataset.ex){const n=T[+b.dataset.ex].n;S.exempt=b.checked?[...S.exempt,n]:S.exempt.filter(x=>x!==n);saveExempt();render()}
+  else if(b.id==='copy'){try{await navigator.clipboard.writeText(msg());b.textContent='تم النسخ ✓';setTimeout(()=>b.textContent='نسخ رسالة الواتساب',1500)}catch(_){b.textContent='انسخ النص من الأسفل يدوياً'}}
+  else if(b.id==='clr'){if(b.dataset.sure){const ab=S.absent[S.date]||[];for(const k of Object.keys(S.subs))if(k.startsWith(S.date+'|'))saveSub(k,null);S.absent[S.date]=[];b.dataset.sure='';b.textContent='مسح غياب اليوم';render();saveAbsent()}else{b.dataset.sure='1';b.textContent='اضغط مرة ثانية للتأكيد';setTimeout(()=>{b.dataset.sure='';b.textContent='مسح غياب اليوم'},3000)}}
+});
+$('q').addEventListener('input',suggest);
+$('impf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f||!db)return;try{const raw=JSON.parse(await f.text());if(!Array.isArray(raw)||!raw.length||!Array.isArray(raw[0][1])||raw[0][1].length!==5)throw 0;await db.doc('config/schedule').set({rows:JSON.stringify(raw),at:Date.now()});$('impmsg').textContent='تم رفع الجدول: '+ar(raw.length)+' معلم'}catch(_){$('impmsg').textContent='الملف غير صالح'}e.target.value=''});
+document.addEventListener('change',e=>{if(e.target.id==='fmax'){F.max=+e.target.value||0;saveF();render()}if(e.target.id==='fwmax'){F.wmax=+e.target.value||0;saveF();render()}});
+
+
+function skin(k){document.documentElement.dataset.skin=k;document.querySelectorAll('[data-skin]').forEach(b=>b.tagName==='BUTTON'&&b.setAttribute('aria-pressed',b.dataset.skin===k));try{localStorage.setItem(LS+'-skin2',k)}catch(_){}}
+let sk='blue';try{sk=localStorage.getItem(LS+'-skin2')||'blue'}catch(_){}skin(sk);
+lsLoad();
+setDate(ymd(new Date()));
+
+(async()=>{
+  try{db=await window.fbStore}catch(e){db=null}
+  if(!db){$('dbnote').textContent='الحفظ محلي في هذا الجهاز فقط.';return}
+  $('dbnote').textContent='السجل محفوظ في قاعدة البيانات ويظهر من أي جهاز.';
+  try{
+    db.doc('config/schedule').onSnapshot(s=>{if(s.exists&&s.data().rows){try{loadSched(JSON.parse(s.data().rows));$('impmsg').textContent='الجدول محمّل: '+ar(T.length)+' معلم';render()}catch(e){}}else{$('impbox').open=true;$('out').innerHTML='<p class="empty">لم يُرفع الجدول بعد. افتح «استيراد الجدول» أسفل الصفحة وارفع ملف schedule.json.</p>'}});
+    db.collection('subs').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)return;const m={};for(const s of q.docs){const v=s.data();m[`${v.date}|${v.absent}|${v.p}`]={...v}}S.subs=m;lsSave();render()});
+    db.collection('absent').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)return;const m={};for(const s of q.docs)m[s.id]=[...(s.data().names||[])];S.absent=m;lsSave();render()});
+    db.doc('settings/main').onSnapshot(s=>{if(s.exists){S.exempt=[...(s.data().exempt||[])];if(s.data().termStart)S.termStart=s.data().termStart;lsSave();render()}});
+  }catch(e){}
+})();
+}
+</script>
+<script>window.FIREBASE_CONFIG={
+  apiKey:"AIzaSyCd1HA7bfaVFMp-ZEgtdR_ctVZq34uXCZs",
+  authDomain:"saudalfaisal-intidhar.firebaseapp.com",
+  projectId:"saudalfaisal-intidhar",
+  appId:"1:1005207870851:web:4abdfc144c9877eac92ab6"
+};</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {initializeFirestore,persistentLocalCache,doc,setDoc,deleteDoc,collection,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const app=initializeApp(window.FIREBASE_CONFIG);
+const fs=initializeFirestore(app,{localCache:persistentLocalCache()});
+const auth=getAuth(app);setPersistence(auth,browserLocalPersistence).catch(()=>{});
+const wrapQ=q=>({metadata:{fromCache:q.metadata.fromCache},docs:q.docs.map(d=>({id:d.id,data:()=>d.data()}))});
+const store={
+  doc:p=>{const r=doc(fs,p);return{set:v=>setDoc(r,v),delete:()=>deleteDoc(r),onSnapshot:cb=>onSnapshot(r,s=>cb({exists:s.exists(),data:()=>s.data()||{}}))}},
+  collection:c=>({onSnapshot:cb=>onSnapshot(collection(fs,c),q=>cb(wrapQ(q)))})
+};
+const L=document.getElementById('login'),E=document.getElementById('lerr');
+let done=false;
+onAuthStateChanged(auth,u=>{
+  if(u){L.hidden=true;if(!done){done=true;(window._fbResolve||(()=>{}))(store)}}
+  else{L.hidden=false;if(done)location.reload()}
+});
+document.getElementById('lform').addEventListener('submit',async e=>{
+  e.preventDefault();E.textContent='';const b=document.getElementById('lbtn');b.disabled=true;b.textContent='جارٍ الدخول…';
+  try{await signInWithEmailAndPassword(auth,(u=>u.includes('@')?u:u+'@saudalfaisal-intidhar.app')(document.getElementById('lemail').value.trim().toLowerCase()),document.getElementById('lpass').value)}
+  catch(err){E.textContent=/invalid|wrong|not-found|credential/.test(err.code||'')?'اسم المستخدم أو كلمة المرور غير صحيحة':'تعذر الدخول، تحقق من الاتصال وحاول مجدداً'}
+  b.disabled=false;b.textContent='دخول';
+});
+document.getElementById('logout').addEventListener('click',()=>signOut(auth));
+</script>
+</body>
+</html>
