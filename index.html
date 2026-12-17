@@ -24,7 +24,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </head>
 <body>
 <style>
-#login{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px}#login[hidden]{display:none!important}
+#login{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px}#login[hidden]{display:none!important}.adm{display:grid;gap:10px;margin-top:8px}.adm input[type=password]{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;padding:0 12px;font-size:16px}
 #login form{width:min(380px,100%);display:grid;gap:12px;border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card)}
 #login h2{margin:0;font-size:24px}
 #login input{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
@@ -137,9 +137,9 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 <div class="tabs"><button type="button" data-tab="w" aria-pressed="true">هذا الأسبوع</button><button type="button" data-tab="t" aria-pressed="false">الترم</button></div>
 <div class="tally" id="tally"></div>
 <p class="fine" id="tallynote"></p>
-<div class="ts" id="tsrow" hidden><label>بداية الترم</label><span class="hp" id="hts"></span></div>
+
 <details><summary>معلمون مستثنون من الانتظار</summary><p class="fine">من تختاره هنا لا يظهر في قوائم البدلاء (تكليف، ظرف خاص…).</p><div class="exl" id="exl"></div></details>
-<details id="impbox" hidden><summary>استيراد الجدول</summary><p class="fine">ارفع ملف الجدول (schedule.json) لتحديثه لكل المستخدمين.</p><input type="file" id="impf" accept=".json,application/json"><p class="fine" id="impmsg"></p></details>
+<details id="admbox"><summary>إعدادات المدير</summary><form id="admlock" class="adm"><p class="fine">هذه الإعدادات تؤثر على كل المستخدمين، ولا تُفتح إلا بكلمة مرور المدير.</p><input id="admpw" type="password" autocomplete="off" placeholder="كلمة مرور المدير" dir="ltr" aria-label="كلمة مرور المدير" required><button type="submit" id="admbtn">فتح الإعدادات</button><p class="fine" id="admerr" role="alert"></p></form><div id="admpanel" class="adm" hidden><div class="ts"><label>بداية الترم</label><span class="hp" id="hts"></span></div><p class="fine">استيراد الجدول: ارفع ملف الجدول (schedule.json) لتحديثه لكل المستخدمين.</p><input type="file" id="impf" accept=".json,application/json"><p class="fine" id="impmsg"></p><button type="button" id="admclose">قفل الإعدادات</button></div></details>
 <details><summary>عن البيانات</summary><p class="fine">نسخة تجريبية: الجدول مفرّغ من صورة الجدول العام المعلّق، وقد تحتوي بعض الخانات أخطاء قراءة. الحصة السابعة يوم الخميس مقصوصة من الصورة فلا تُحسب. التحقق: لا يوجد فصل مسند لمعلمين اثنين في نفس الحصة. ترتيب البدلاء: الأقل انتظاراً هذا الأسبوع ثم في الترم، ثم الأقل حصصاً اليوم، مع تجنّب أربع حصص متتالية وتقديم من يدرّس نفس الفصل. ويُقدَّم من لديه حصة قريبة من الحصة المطلوبة قبلها أو بعدها.</p><p class="fine" id="dbnote"></p></details>
 </main>
 <div class="bar" id="bar"><div class="wrap"><button id="copy">نسخ رسالة الواتساب</button><button id="clr">مسح غياب اليوم</button><button id="logout" type="button" style="flex:0 1 auto">خروج</button></div></div>
@@ -191,7 +191,7 @@ async function saveExempt(){
 
 async function saveTerm(){
   lsSave();
-  if(db&&window.fbIsAdmin){try{await db.doc('settings/term').set({termStart:S.termStart})}catch(e){}}
+  if(S.adm){try{await S.adm.doc('settings/term').set({termStart:S.termStart});$('admerr').textContent=''}catch(e){$('admerr').textContent='تعذر حفظ بداية الترم'}}
 }
 
 function weekRange(ds){const d=parse(ds);const s=new Date(d);s.setDate(d.getDate()-d.getDay());const e=new Date(s);e.setDate(s.getDate()+4);return[ymd(s),ymd(e)]}
@@ -267,7 +267,7 @@ function render(){
   }
   // tally
   const[wf0,wt0]=weekRange(date);const tw=S.tab==='w';const wf=tw?wf0:S.termStart,wt=tw?wt0:'9999-12-31';
-  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===S.tab));if(window.fbIsAdmin)hpick($('hts'),S.termStart,v=>{S.termStart=v;saveTerm();render()});
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===S.tab));if(S.adm)hpick($('hts'),S.termStart,v=>{S.termStart=v;saveTerm();render()});
   const cnt={};for(const v of Object.values(S.subs))if(v.date>=wf&&v.date<=wt)cnt[v.sub]=(cnt[v.sub]||0)+1;
   const arr=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...arr.map(a=>a[1]));
   $('tally').innerHTML=arr.length?arr.map(([n,c])=>`<div class="tr"><span>${esc(n)}</span><i style="width:${c/mx*100}%"></i><span>${ar(c)}</span></div>`).join(''):`<p class="fine">لا توجد حصص انتظار مسجلة ${tw?'هذا الأسبوع':'في هذا الترم'}.</p>`;
@@ -312,7 +312,9 @@ document.addEventListener('click',async e=>{
   else if(b.id==='clr'){if(b.dataset.sure){const ab=S.absent[S.date]||[];for(const k of Object.keys(S.subs))if(k.startsWith(S.date+'|'))saveSub(k,null);S.absent[S.date]=[];b.dataset.sure='';b.textContent='مسح غياب اليوم';render();saveAbsent()}else{b.dataset.sure='1';b.textContent='اضغط مرة ثانية للتأكيد';setTimeout(()=>{b.dataset.sure='';b.textContent='مسح غياب اليوم'},3000)}}
 });
 $('q').addEventListener('input',suggest);
-$('impf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f||!db)return;try{const raw=JSON.parse(await f.text());if(!Array.isArray(raw)||!raw.length||!Array.isArray(raw[0][1])||raw[0][1].length!==5)throw 0;await db.doc('config/schedule').set({rows:JSON.stringify(raw),at:Date.now()});$('impmsg').textContent='تم رفع الجدول: '+ar(raw.length)+' معلم'}catch(_){$('impmsg').textContent='الملف غير صالح'}e.target.value=''});
+$('admlock').addEventListener('submit',async e=>{e.preventDefault();$('admerr').textContent='';const b=$('admbtn');b.disabled=true;try{S.adm=await window.fbAdminUnlock($('admpw').value);$('admlock').hidden=true;$('admpanel').hidden=false;render()}catch(err){$('admerr').textContent=/invalid|wrong|credential/.test(err.code||'')?'كلمة مرور المدير غير صحيحة':'تعذر الفتح، تحقق من الاتصال'}$('admpw').value='';b.disabled=false});
+$('admclose').addEventListener('click',async()=>{S.adm=null;try{await window.fbAdminLock()}catch(e){}$('admpanel').hidden=true;$('admlock').hidden=false;$('admbox').open=false;$('hts').innerHTML='';render()});
+$('impf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f||!S.adm)return;try{const raw=JSON.parse(await f.text());if(!Array.isArray(raw)||!raw.length||!Array.isArray(raw[0][1])||raw[0][1].length!==5)throw 0;await S.adm.doc('config/schedule').set({rows:JSON.stringify(raw),at:Date.now()});$('impmsg').textContent='تم رفع الجدول: '+ar(raw.length)+' معلم'}catch(_){$('impmsg').textContent='الملف غير صالح'}e.target.value=''});
 document.addEventListener('change',e=>{if(e.target.id==='fmax'){F.max=+e.target.value||0;saveF();render()}if(e.target.id==='fwmax'){F.wmax=+e.target.value||0;saveF();render()}});
 
 
@@ -325,9 +327,8 @@ setDate(ymd(new Date()));
   try{db=await window.fbStore}catch(e){db=null}
   if(!db){$('dbnote').textContent='الحفظ محلي في هذا الجهاز فقط.';return}
   $('dbnote').textContent='السجل محفوظ في قاعدة البيانات ويظهر من أي جهاز.';
-  if(window.fbIsAdmin){$('tsrow').hidden=false;$('impbox').hidden=false}
   try{
-    db.doc('config/schedule').onSnapshot(s=>{if(s.exists&&s.data().rows){try{loadSched(JSON.parse(s.data().rows));$('impmsg').textContent='الجدول محمّل: '+ar(T.length)+' معلم';render()}catch(e){}}else{$('impbox').open=true;$('out').innerHTML=window.fbIsAdmin?'<p class="empty">لم يُرفع الجدول بعد. افتح «استيراد الجدول» أسفل الصفحة وارفع ملف schedule.json.</p>':'<p class="empty">لم يُرفع الجدول بعد. تواصل مع مدير الأداة.</p>'}});
+    db.doc('config/schedule').onSnapshot(s=>{if(s.exists&&s.data().rows){try{loadSched(JSON.parse(s.data().rows));$('impmsg').textContent='الجدول محمّل: '+ar(T.length)+' معلم';render()}catch(e){}}else{$('admbox').open=true;$('out').innerHTML='<p class="empty">لم يُرفع الجدول بعد. افتح «إعدادات المدير» أسفل الصفحة وارفع ملف schedule.json.</p>'}});
     db.collection('subs').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)return;const m={};for(const s of q.docs){const v=s.data();m[`${v.date}|${v.absent}|${v.p}`]={...v}}S.subs=m;lsSave();render()});
     db.collection('absent').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)return;const m={};for(const s of q.docs)m[s.id]=[...(s.data().names||[])];S.absent=m;lsSave();render()});
     db.doc('settings/main').onSnapshot(s=>{if(s.exists){S.exempt=[...(s.data().exempt||[])];if(s.data().termStart&&!S._termDoc)S.termStart=s.data().termStart;lsSave();render()}});
@@ -344,8 +345,8 @@ setDate(ymd(new Date()));
 };</script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {initializeFirestore,persistentLocalCache,doc,setDoc,deleteDoc,collection,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {initializeFirestore,persistentLocalCache,memoryLocalCache,doc,setDoc,deleteDoc,collection,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,setPersistence,browserLocalPersistence,inMemoryPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 const app=initializeApp(window.FIREBASE_CONFIG);
 const fs=initializeFirestore(app,{localCache:persistentLocalCache()});
 const auth=getAuth(app);setPersistence(auth,browserLocalPersistence).catch(()=>{});
@@ -354,10 +355,17 @@ const store={
   doc:p=>{const r=doc(fs,p);return{set:v=>setDoc(r,v),delete:()=>deleteDoc(r),onSnapshot:cb=>onSnapshot(r,s=>cb({exists:s.exists(),data:()=>s.data()||{}}))}},
   collection:c=>({onSnapshot:cb=>onSnapshot(collection(fs,c),q=>cb(wrapQ(q)))})
 };
+let ADM=null;
+window.fbAdminUnlock=async pw=>{
+  if(!ADM){const a=initializeApp(window.FIREBASE_CONFIG,'adm');ADM={auth:getAuth(a),fs:initializeFirestore(a,{localCache:memoryLocalCache()})};await setPersistence(ADM.auth,inMemoryPersistence)}
+  await signInWithEmailAndPassword(ADM.auth,'admin@saudalfaisal-intidhar.app',pw);
+  return{doc:p=>{const r=doc(ADM.fs,p);return{set:v=>setDoc(r,v)}}};
+};
+window.fbAdminLock=async()=>{if(ADM)await signOut(ADM.auth)};
 const L=document.getElementById('login'),E=document.getElementById('lerr');
 let done=false;
 onAuthStateChanged(auth,u=>{
-  if(u){L.hidden=true;window.fbIsAdmin=(u.email||'').toLowerCase()==='admin@saudalfaisal-intidhar.app';if(!done){done=true;(window._fbResolve||(()=>{}))(store)}}
+  if(u){L.hidden=true;if(!done){done=true;(window._fbResolve||(()=>{}))(store)}}
   else{L.hidden=false;if(done)location.reload()}
 });
 document.getElementById('lform').addEventListener('submit',async e=>{
