@@ -142,6 +142,7 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 
 <details><summary>معلمون مستثنون من الانتظار</summary><p class="fine">من تختاره هنا لا يظهر في قوائم البدلاء (تكليف، ظرف خاص…).</p><div class="exl" id="exl"></div></details>
 <details id="admbox"><summary>إعدادات المدير</summary><form id="admlock" class="adm"><p class="fine">هذه الإعدادات تؤثر على كل المستخدمين، ولا تُفتح إلا بكلمة مرور المدير.</p><input id="admpw" type="password" autocomplete="off" placeholder="كلمة مرور المدير" dir="ltr" aria-label="كلمة مرور المدير" required><button type="submit" id="admbtn">فتح الإعدادات</button><p class="fine" id="admerr" role="alert"></p></form><div id="admpanel" class="adm" hidden><div class="ts"><label>بداية الترم</label><span class="hp" id="hts"></span></div><h4>الجدول</h4><p class="fine">حمّل الجدول الحالي ملف Excel، وعدّل عليه أو أضف المعلمين الجدد في الصفوف الفارغة، ثم ارفعه هنا ليتحدث لكل المستخدمين.</p><button type="button" id="expbtn">تحميل الجدول الحالي (Excel)</button><input type="file" id="impf" accept=".xlsx,.json"><p class="fine" id="impmsg"></p><h4>تصفير حصص الانتظار</h4><p class="fine">يحذف حصص الانتظار المسجلة فتعود إحصائية المعلمين إلى الصفر. لا يمكن التراجع عن الحذف.</p><div class="rsr"><select id="rsc" aria-label="مدة التصفير"><option value="w">الأسبوع المعروض</option><option value="t">الترم الحالي</option><option value="all">كل السجل</option></select><select id="rtc" aria-label="المعلم"><option value="">كل المعلمين</option></select></div><label class="chk"><input type="checkbox" id="rsab">حذف تسجيل الغياب للمدة نفسها أيضاً</label><p class="fine" id="rsinfo"></p><button type="button" id="rsbtn">تصفير</button><p class="fine" id="rsmsg" role="status"></p><button type="button" id="admclose">قفل الإعدادات</button></div></details>
+<details id="pwbox"><summary>تغيير كلمة المرور</summary><form id="pwform" class="adm"><p class="fine">لحسابك الذي دخلت به: <b id="pwuser" dir="ltr"></b></p><input id="pwold" type="password" autocomplete="current-password" placeholder="كلمة المرور الحالية" aria-label="كلمة المرور الحالية" dir="ltr" required><input id="pwnew" type="password" autocomplete="new-password" placeholder="كلمة المرور الجديدة (6 أحرف على الأقل)" aria-label="كلمة المرور الجديدة" dir="ltr" required><input id="pwnew2" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور الجديدة" aria-label="تأكيد كلمة المرور الجديدة" dir="ltr" required><button type="submit" id="pwbtn">حفظ كلمة المرور الجديدة</button><p class="fine" id="pwmsg" role="status"></p></form></details>
 <details><summary>عن البيانات</summary><p class="fine">نسخة تجريبية: الجدول مفرّغ من صورة الجدول العام المعلّق، وقد تحتوي بعض الخانات أخطاء قراءة. الحصة السابعة يوم الخميس مقصوصة من الصورة فلا تُحسب. التحقق: لا يوجد فصل مسند لمعلمين اثنين في نفس الحصة. ترتيب البدلاء: الأقل انتظاراً هذا الأسبوع ثم في الترم، ثم الأقل حصصاً اليوم، مع تجنّب أربع حصص متتالية وتقديم من يدرّس نفس الفصل. ويُقدَّم من لديه حصة قريبة من الحصة المطلوبة قبلها أو بعدها.</p><p class="fine" id="dbnote"></p></details>
 </main>
 <div class="bar" id="bar"><div class="wrap"><button id="copy">نسخ رسالة الواتساب</button><button id="clr">مسح غياب اليوم</button><button id="logout" type="button" style="flex:0 1 auto">خروج</button></div></div>
@@ -355,6 +356,12 @@ async function readSched(f){
   if(bad.length)throw new Error('لم يُرفع الجدول. صحّح ما يلي ثم ارفعه مجدداً: '+bad.slice(0,6).join('، ')+(bad.length>6?` و${ar(bad.length-6)} غيرها`:''));
   return raw;
 }
+$('pwform').addEventListener('submit',async e=>{e.preventDefault();const o=$('pwold').value,n=$('pwnew').value,n2=$('pwnew2').value,m=$('pwmsg');
+  if(n.length<6){m.textContent='كلمة المرور الجديدة 6 أحرف على الأقل';return}if(n!==n2){m.textContent='كلمتا المرور الجديدتان غير متطابقتين';return}if(n===o){m.textContent='اختر كلمة مرور مختلفة عن الحالية';return}
+  const b=$('pwbtn');b.disabled=true;m.textContent='جارٍ الحفظ…';
+  try{await window.fbChangePw(o,n);$('pwform').reset();m.textContent='تم تغيير كلمة المرور. استخدم الجديدة في الدخول القادم.'}
+  catch(err){const c=(err&&err.code)||'';m.textContent=/wrong-password|invalid-credential|invalid-login/.test(c)?'كلمة المرور الحالية غير صحيحة':/too-many-requests/.test(c)?'محاولات كثيرة، حاول بعد قليل':/weak-password/.test(c)?'كلمة المرور الجديدة ضعيفة، اختر أطول منها':'تعذر الحفظ، تحقق من الاتصال وحاول مجدداً'}
+  b.disabled=false});
 $('expbtn').addEventListener('click',async()=>{if(!S.adm)return;if(!RAW){$('impmsg').textContent='الجدول لم يُحمّل بعد';return}try{await expSched()}catch(e){$('impmsg').textContent='تعذر تجهيز ملف Excel، تحقق من الاتصال'}});
 $('impf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f||!S.adm)return;$('impmsg').textContent='جارٍ قراءة الملف…';try{const raw=await readSched(f);await S.adm.doc('config/schedule').set({rows:JSON.stringify(raw),at:Date.now()});$('impmsg').textContent='تم رفع الجدول: '+ar(raw.length)+' معلم'}catch(err){$('impmsg').textContent=err&&err.message&&err.message!=='xlsx'?err.message:'تعذر قراءة الملف، تحقق من الاتصال'}e.target.value=''});
 $('rsbtn').addEventListener('click',async()=>{const b=$('rsbtn');if(!S.adm)return;const r=rsSel();if(!r.keys.length&&!r.ab.length)return;
@@ -394,7 +401,7 @@ setDate(ymd(new Date()));
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {initializeFirestore,persistentLocalCache,memoryLocalCache,writeBatch,doc,setDoc,deleteDoc,collection,onSnapshot,arrayUnion,arrayRemove} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,setPersistence,browserLocalPersistence,inMemoryPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,EmailAuthProvider,reauthenticateWithCredential,updatePassword,setPersistence,browserLocalPersistence,inMemoryPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 const app=initializeApp(window.FIREBASE_CONFIG);
 const fs=initializeFirestore(app,{localCache:persistentLocalCache()});
 const auth=getAuth(app);setPersistence(auth,browserLocalPersistence).catch(()=>{});
@@ -409,11 +416,12 @@ window.fbAdminUnlock=async pw=>{
   await signInWithEmailAndPassword(ADM.auth,'admin@saudalfaisal-intidhar.app',pw);
   return{doc:p=>{const r=doc(ADM.fs,p);return{set:v=>setDoc(r,v)}},delMany:async ps=>{for(let i=0;i<ps.length;i+=400){const b=writeBatch(ADM.fs);ps.slice(i,i+400).forEach(p=>b.delete(doc(ADM.fs,p)));await b.commit()}}};
 };
+window.fbChangePw=async(oldp,newp)=>{const u=auth.currentUser;if(!u)throw{code:'no-user'};await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,oldp));await updatePassword(u,newp)};
 window.fbAdminLock=async()=>{if(ADM)await signOut(ADM.auth)};
 const L=document.getElementById('login'),E=document.getElementById('lerr');
 let done=false;
 onAuthStateChanged(auth,u=>{
-  if(u){L.hidden=true;if(!done){done=true;(window._fbResolve||(()=>{}))(store)}}
+  if(u){L.hidden=true;const pu=document.getElementById('pwuser');if(pu)pu.textContent=(u.email||'').split('@')[0];if(!done){done=true;(window._fbResolve||(()=>{}))(store)}}
   else{L.hidden=false;if(done)location.reload()}
 });
 document.getElementById('lform').addEventListener('submit',async e=>{
