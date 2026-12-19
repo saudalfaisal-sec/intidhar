@@ -24,7 +24,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </head>
 <body>
 <style>
-#login{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px}#login[hidden]{display:none!important}[hidden]{display:none!important}.adm{display:grid;gap:10px;margin-top:8px}.adm input[type=password]{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;padding:0 12px;font-size:16px}
+#login{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px}#login[hidden]{display:none!important}[hidden]{display:none!important}.adm{display:grid;gap:10px;margin-top:8px}.adm select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;padding:0 10px;font-size:16px}.adm h4{margin:12px 0 0;font-size:17px}.adm .rsr{display:flex;gap:8px;flex-wrap:wrap}.adm .rsr select{flex:1 1 180px}.adm .chk{display:flex;gap:8px;align-items:center;font-size:15px}#rsbtn{border-color:var(--co);color:var(--co);font-weight:700}#rsbtn[data-sure="1"]{background:var(--co);color:#2a0d07}.adm input[type=password]{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;padding:0 12px;font-size:16px}
 #login form{width:min(380px,100%);display:grid;gap:12px;border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card)}
 #login h2{margin:0;font-size:24px}
 #login input{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
@@ -75,6 +75,8 @@ input[type=date],#q{min-height:44px;border-radius:10px;border:1px solid var(--g3
 <style>
 main{padding:18px 0 40px}
 .empty{color:var(--mut);padding:30px 0;text-align:center}
+.lockn{background:#fff4e5;border:1px solid #f0a35e;color:#7a3e00;border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:.95em}
+.lockn button{margin-inline-start:8px;border:1px solid #f0a35e;background:#fff;border-radius:8px;padding:3px 10px;cursor:pointer}
 .tch{margin:0 0 22px}
 .tch h2{font-size:22px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .tch h2 small{font-size:14px;color:var(--mut);font-weight:400}
@@ -139,7 +141,7 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 <p class="fine" id="tallynote"></p>
 
 <details><summary>معلمون مستثنون من الانتظار</summary><p class="fine">من تختاره هنا لا يظهر في قوائم البدلاء (تكليف، ظرف خاص…).</p><div class="exl" id="exl"></div></details>
-<details id="admbox"><summary>إعدادات المدير</summary><form id="admlock" class="adm"><p class="fine">هذه الإعدادات تؤثر على كل المستخدمين، ولا تُفتح إلا بكلمة مرور المدير.</p><input id="admpw" type="password" autocomplete="off" placeholder="كلمة مرور المدير" dir="ltr" aria-label="كلمة مرور المدير" required><button type="submit" id="admbtn">فتح الإعدادات</button><p class="fine" id="admerr" role="alert"></p></form><div id="admpanel" class="adm" hidden><div class="ts"><label>بداية الترم</label><span class="hp" id="hts"></span></div><p class="fine">استيراد الجدول: ارفع ملف الجدول (schedule.json) لتحديثه لكل المستخدمين.</p><input type="file" id="impf" accept=".json,application/json"><p class="fine" id="impmsg"></p><button type="button" id="admclose">قفل الإعدادات</button></div></details>
+<details id="admbox"><summary>إعدادات المدير</summary><form id="admlock" class="adm"><p class="fine">هذه الإعدادات تؤثر على كل المستخدمين، ولا تُفتح إلا بكلمة مرور المدير.</p><input id="admpw" type="password" autocomplete="off" placeholder="كلمة مرور المدير" dir="ltr" aria-label="كلمة مرور المدير" required><button type="submit" id="admbtn">فتح الإعدادات</button><p class="fine" id="admerr" role="alert"></p></form><div id="admpanel" class="adm" hidden><div class="ts"><label>بداية الترم</label><span class="hp" id="hts"></span></div><p class="fine">استيراد الجدول: ارفع ملف الجدول (schedule.json) لتحديثه لكل المستخدمين.</p><input type="file" id="impf" accept=".json,application/json"><p class="fine" id="impmsg"></p><h4>تصفير حصص الانتظار</h4><p class="fine">يحذف حصص الانتظار المسجلة فتعود إحصائية المعلمين إلى الصفر. لا يمكن التراجع عن الحذف.</p><div class="rsr"><select id="rsc" aria-label="مدة التصفير"><option value="w">الأسبوع المعروض</option><option value="t">الترم الحالي</option><option value="all">كل السجل</option></select><select id="rtc" aria-label="المعلم"><option value="">كل المعلمين</option></select></div><label class="chk"><input type="checkbox" id="rsab">حذف تسجيل الغياب للمدة نفسها أيضاً</label><p class="fine" id="rsinfo"></p><button type="button" id="rsbtn">تصفير</button><p class="fine" id="rsmsg" role="status"></p><button type="button" id="admclose">قفل الإعدادات</button></div></details>
 <details><summary>عن البيانات</summary><p class="fine">نسخة تجريبية: الجدول مفرّغ من صورة الجدول العام المعلّق، وقد تحتوي بعض الخانات أخطاء قراءة. الحصة السابعة يوم الخميس مقصوصة من الصورة فلا تُحسب. التحقق: لا يوجد فصل مسند لمعلمين اثنين في نفس الحصة. ترتيب البدلاء: الأقل انتظاراً هذا الأسبوع ثم في الترم، ثم الأقل حصصاً اليوم، مع تجنّب أربع حصص متتالية وتقديم من يدرّس نفس الفصل. ويُقدَّم من لديه حصة قريبة من الحصة المطلوبة قبلها أو بعدها.</p><p class="fine" id="dbnote"></p></details>
 </main>
 <div class="bar" id="bar"><div class="wrap"><button id="copy">نسخ رسالة الواتساب</button><button id="clr">مسح غياب اليوم</button><button id="logout" type="button" style="flex:0 1 auto">خروج</button></div></div>
@@ -178,12 +180,17 @@ const did=k=>k.replace(/[^\w\u0600-\u06FF-]/g,'_');
 async function saveSub(k,v){
   if(v)S.subs[k]=v;else delete S.subs[k];
   lsSave();render();
-  if(db){try{const ref=db.doc('subs/'+did(k));v?await ref.set(v):await ref.delete()}catch(e){}}
+  if(db){try{const ref=db.doc('subs/'+((S.sid&&S.sid[k])||did(k)));v?await ref.set(v):await ref.delete()}catch(e){}}
 }
-async function saveAbsent(){
+async function saveAbsent(op,n){
   lsSave();
-  if(db){try{await db.doc('absent/'+S.date).set({names:S.absent[S.date]||[]})}catch(e){}}
+  if(db){try{const r=db.doc('absent/'+S.date);if(op==='add')await r.add(n);else if(op==='rm')await r.rm(n);else await r.set({names:S.absent[S.date]||[]})}catch(e){}}
 }
+// الغائبون في يوم: المسجلون + من له حصص انتظار مسجلة في اليوم نفسه (حتى لا يختفي تكليف ولا يمكن تعديله)
+// اليوم السابق لا يُعدَّل إلا بعد فتح إعدادات المدير بكلمة المرور
+function locked(){return S.date<ymd(new Date())&&!S.adm}
+function openAdm(){const x=$('admbox');x.open=true;x.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('admpw')&&$('admpw').focus(),400)}
+function absOf(date){return [...new Set([...(S.absent[date]||[]),...Object.values(S.subs).filter(v=>v.date===date).map(v=>v.absent)])].filter(n=>T.some(x=>x.n===n))}
 async function saveExempt(){
   lsSave();
   if(db){try{await db.doc('settings/main').set({exempt:S.exempt})}catch(e){}}
@@ -194,6 +201,8 @@ async function saveTerm(){
   if(S.adm){try{await S.adm.doc('settings/term').set({termStart:S.termStart});$('admerr').textContent=''}catch(e){$('admerr').textContent='تعذر حفظ بداية الترم'}}
 }
 
+function rsSel(){const sc=$('rsc').value,tn=$('rtc').value;const[wf,wt]=weekRange(S.date);const[f,t]=sc==='w'?[wf,wt]:sc==='t'?[S.termStart,'9999-12-31']:['0000-00-00','9999-12-31'];const keys=Object.entries(S.subs).filter(([k,v])=>v.date>=f&&v.date<=t&&(!tn||v.sub===tn)).map(([k])=>k);const ab=(!tn&&$('rsab').checked)?Object.keys(S.absent).filter(d=>d>=f&&d<=t&&(S.absent[d]||[]).length):[];return{sc,tn,f,t,wt,keys,ab}}
+function rsInfo(){if(!S.adm)return;const sel=$('rtc'),cur=sel.value;if(sel.options.length!==T.length+1){sel.innerHTML='<option value="">كل المعلمين</option>'+[...T].map(t=>t.n).sort((a,b)=>a.localeCompare(b,'ar')).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');sel.value=cur}const r=rsSel();$('rsab').disabled=!!r.tn;const per=r.sc==='w'?`من ${fd(r.f)} إلى ${fd(r.wt)}`:r.sc==='t'?`منذ بداية الترم ${fd(S.termStart)}`:'كل السجل منذ البداية';$('rsinfo').textContent=`${per} · ${r.tn?'المعلم: '+r.tn:'كل المعلمين'} · سيُحذف ${ar(r.keys.length)} حصة انتظار`+(r.ab.length?` وتسجيل غياب ${ar(r.ab.length)} يوم`:'');if(!$('rsbtn').dataset.sure)$('rsbtn').disabled=!r.keys.length&&!r.ab.length}
 function weekRange(ds){const d=parse(ds);const s=new Date(d);s.setDate(d.getDate()-d.getDay());const e=new Date(s);e.setDate(s.getDate()+4);return[ymd(s),ymd(e)]}
 function subsCount(name,from,to){let n=0;for(const v of Object.values(S.subs))if(v.sub===name&&v.date>=from&&v.date<=to)n++;return n}
 
@@ -206,7 +215,7 @@ function setDate(ds){
 
 function candidates(abs,p,cls){
   const d=S.day,today=S.date,[wf,wt]=weekRange(today);
-  const absent=new Set(S.absent[today]||[]);
+  const absent=new Set(absOf(today));
   const taken=new Set(Object.values(S.subs).filter(v=>v.date===today&&v.p===p).map(v=>v.sub));
   const out=[];
   const LP=NP[d]-1;
@@ -240,7 +249,7 @@ const legend=`<p class="legend"><span><i style="background:var(--g)"></i>حصة 
 function render(){
   const d=S.day,date=S.date;
   $('days').innerHTML=DN.map((n,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===d}">${n}</button>`).join('');
-  const abs=S.absent[date]||[];
+  const abs=absOf(date);
   $('abs').innerHTML=abs.map(n=>`<button type="button" class="chip" data-rm="${esc(n)}" aria-label="إزالة ${esc(n)}">${esc(n)} ✕</button>`).join('');
   const out=$('out');
   $('flt').innerHTML=abs.length?fltBar():'';
@@ -265,6 +274,8 @@ function render(){
     $('bar').style.display='block';
     const m=msg();$('msg').textContent=m;$('msgsec').style.display=m?'block':'none';
   }
+  const lk=locked();$('q').disabled=lk;$('q').placeholder=lk?'يوم سابق: التعديل بكلمة مرور المدير':'اكتب اسم المعلم الغائب…';
+  if(lk)out.insertAdjacentHTML('afterbegin','<p class="lockn">🔒 هذا يوم سابق ويُعرض للاطلاع فقط. لتعديله أو حذف شيء فيه افتح «إعدادات المدير» بكلمة المرور.<button type="button" data-unlock="1">فتح</button></p>');
   // tally
   const[wf0,wt0]=weekRange(date);const tw=S.tab==='w';const wf=tw?wf0:S.termStart,wt=tw?wt0:'9999-12-31';
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===S.tab));if(S.adm)hpick($('hts'),S.termStart,v=>{S.termStart=v;saveTerm();render()});
@@ -273,12 +284,13 @@ function render(){
   $('tally').innerHTML=arr.length?arr.map(([n,c])=>`<div class="tr"><span>${esc(n)}</span><i style="width:${c/mx*100}%"></i><span>${ar(c)}</span></div>`).join(''):`<p class="fine">لا توجد حصص انتظار مسجلة ${tw?'هذا الأسبوع':'في هذا الترم'}.</p>`;
   const tot=arr.reduce((a,x)=>a+x[1],0),zero=T.length-arr.length-S.exempt.filter(n=>!cnt[n]).length;
   $('tallynote').textContent=(tw?`من ${fd(wf0)} إلى ${fd(wt0)}`:`منذ ${fd(S.termStart)}`)+` · المجموع ${ar(tot)} حصة · ${ar(Math.max(0,zero))} معلم بلا انتظار`;
+  rsInfo();
   $('exl').innerHTML=T.map((t,i)=>`<label><input type="checkbox" data-ex="${i}" ${S.exempt.includes(t.n)?'checked':''}>${esc(t.n)}</label>`).join('');
 }
 
 function msg(){
   const date=S.date,d=S.day;const lines=[];
-  for(const n of S.absent[date]||[]){
+  for(const n of absOf(date)){
     const t=T.find(x=>x.n===n);
     t.s[d].forEach((c,p)=>{if(!c||p>=NP[d])return;const v=S.subs[`${date}|${n}|${p}`];lines.push({p,txt:`الحصة ${PN[p]} – ${clsTxt(c)}: ${v?'أ. '+v.sub+(v.last>=0&&v.last!==undefined?` (تقديم ${PN[v.last]})`:''):'(لم يحدد)'}`})});
   }
@@ -288,7 +300,7 @@ function msg(){
 }
 
 function suggest(){
-  const q=$('q').value.trim();const abs=S.absent[S.date]||[];
+  const q=$('q').value.trim();const abs=absOf(S.date);
   if(!q){$('sug').innerHTML='';return}
   const m=T.filter(t=>t.n.includes(q)&&!abs.includes(t.n)).slice(0,8);
   $('sug').innerHTML=m.map(t=>`<button type="button" data-add="${esc(t.n)}">${esc(t.n)}</button>`).join('')||'<span class="note">لا يوجد اسم مطابق</span>';
@@ -296,9 +308,11 @@ function suggest(){
 
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button,input[data-ex]');if(!b)return;
+  if(b.dataset.unlock){openAdm();return}
+  if(locked()&&(b.dataset.add||b.dataset.rm||b.dataset.k||b.dataset.un||b.id==='clr')){render();openAdm();return}
   if(b.dataset.d){const x=parse(S.date);x.setDate(x.getDate()-x.getDay()+(+b.dataset.d));setDate(ymd(x))}
-  else if(b.dataset.add){const a=S.absent[S.date]=S.absent[S.date]||[];a.push(b.dataset.add);$('q').value='';suggest();render();saveAbsent()}
-  else if(b.dataset.rm){S.absent[S.date]=(S.absent[S.date]||[]).filter(n=>n!==b.dataset.rm);render();saveAbsent()}
+  else if(b.dataset.add){const a=S.absent[S.date]=S.absent[S.date]||[];if(!a.includes(b.dataset.add))a.push(b.dataset.add);$('q').value='';suggest();render();saveAbsent('add',b.dataset.add)}
+  else if(b.dataset.rm){const n=b.dataset.rm;for(const k of Object.keys(S.subs))if(k.startsWith(S.date+'|'+n+'|'))saveSub(k,null);S.absent[S.date]=(S.absent[S.date]||[]).filter(x=>x!==n);render();saveAbsent('rm',n)}
   else if(b.dataset.k){saveSub(b.dataset.k,{date:S.date,absent:b.dataset.k.split('|')[1],p:+b.dataset.p,cls:b.dataset.c,sub:b.dataset.s,last:+b.dataset.l})}
   else if(b.dataset.un){saveSub(b.dataset.un,null)}
   else if(b.dataset.skin){skin(b.dataset.skin)}
@@ -313,9 +327,15 @@ document.addEventListener('click',async e=>{
 });
 $('q').addEventListener('input',suggest);
 $('admlock').addEventListener('submit',async e=>{e.preventDefault();$('admerr').textContent='';const b=$('admbtn');b.disabled=true;try{S.adm=await window.fbAdminUnlock($('admpw').value);$('admlock').hidden=true;$('admpanel').hidden=false;render()}catch(err){$('admerr').textContent=/invalid|wrong|credential/.test(err.code||'')?'كلمة مرور المدير غير صحيحة':'تعذر الفتح، تحقق من الاتصال'}$('admpw').value='';b.disabled=false});
-$('admclose').addEventListener('click',async()=>{S.adm=null;try{await window.fbAdminLock()}catch(e){}$('admpanel').hidden=true;$('admlock').hidden=false;$('admbox').open=false;$('hts').innerHTML='';render()});
+$('admclose').addEventListener('click',async()=>{S.adm=null;try{await window.fbAdminLock()}catch(e){}$('admpanel').hidden=true;$('admlock').hidden=false;$('rsmsg').textContent='';$('admbox').open=false;$('hts').innerHTML='';render()});
 $('impf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f||!S.adm)return;try{const raw=JSON.parse(await f.text());if(!Array.isArray(raw)||!raw.length||!Array.isArray(raw[0][1])||raw[0][1].length!==5)throw 0;await S.adm.doc('config/schedule').set({rows:JSON.stringify(raw),at:Date.now()});$('impmsg').textContent='تم رفع الجدول: '+ar(raw.length)+' معلم'}catch(_){$('impmsg').textContent='الملف غير صالح'}e.target.value=''});
-document.addEventListener('change',e=>{if(e.target.id==='fmax'){F.max=+e.target.value||0;saveF();render()}if(e.target.id==='fwmax'){F.wmax=+e.target.value||0;saveF();render()}});
+$('rsbtn').addEventListener('click',async()=>{const b=$('rsbtn');if(!S.adm)return;const r=rsSel();if(!r.keys.length&&!r.ab.length)return;
+  if(!b.dataset.sure){b.dataset.sure='1';b.textContent=`اضغط مرة ثانية لتأكيد حذف ${ar(r.keys.length)} حصة`;clearTimeout(b._t);b._t=setTimeout(()=>{b.dataset.sure='';b.textContent='تصفير';rsInfo()},5000);return}
+  clearTimeout(b._t);b.dataset.sure='';b.disabled=true;b.textContent='جارٍ التصفير…';$('rsmsg').textContent='';
+  try{await S.adm.delMany([...r.keys.map(k=>'subs/'+((S.sid||{})[k]||did(k))),...r.ab.map(d=>'absent/'+d)]);for(const k of r.keys)delete S.subs[k];for(const d of r.ab)delete S.absent[d];lsSave();$('rsmsg').textContent=`تم حذف ${ar(r.keys.length)} حصة انتظار`+(r.ab.length?` وتسجيل غياب ${ar(r.ab.length)} يوم`:'')+'.';render()}
+  catch(e){$('rsmsg').textContent='تعذر التصفير، تحقق من الاتصال وحاول مجدداً'}
+  b.textContent='تصفير';rsInfo()});
+document.addEventListener('change',e=>{if(['rsc','rtc','rsab'].includes(e.target.id))rsInfo();if(e.target.id==='fmax'){F.max=+e.target.value||0;saveF();render()}if(e.target.id==='fwmax'){F.wmax=+e.target.value||0;saveF();render()}});
 
 
 function skin(k){document.documentElement.dataset.skin=k;document.querySelectorAll('[data-skin]').forEach(b=>b.tagName==='BUTTON'&&b.setAttribute('aria-pressed',b.dataset.skin===k));try{localStorage.setItem(LS+'-skin2',k)}catch(_){}}
@@ -329,7 +349,7 @@ setDate(ymd(new Date()));
   $('dbnote').textContent='السجل محفوظ في قاعدة البيانات ويظهر من أي جهاز.';
   try{
     db.doc('config/schedule').onSnapshot(s=>{if(s.exists&&s.data().rows){try{loadSched(JSON.parse(s.data().rows));$('impmsg').textContent='الجدول محمّل: '+ar(T.length)+' معلم';render()}catch(e){}}else{$('admbox').open=true;$('out').innerHTML='<p class="empty">لم يُرفع الجدول بعد. افتح «إعدادات المدير» أسفل الصفحة وارفع ملف schedule.json.</p>'}});
-    db.collection('subs').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)return;const m={};for(const s of q.docs){const v=s.data();m[`${v.date}|${v.absent}|${v.p}`]={...v}}S.subs=m;lsSave();render()});
+    db.collection('subs').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)return;const m={};S.sid={};for(const s of q.docs){const v=s.data(),k=`${v.date}|${v.absent}|${v.p}`;m[k]={...v};S.sid[k]=s.id}S.subs=m;lsSave();render()});
     db.collection('absent').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)return;const m={};for(const s of q.docs)m[s.id]=[...(s.data().names||[])];S.absent=m;lsSave();render()});
     db.doc('settings/main').onSnapshot(s=>{if(s.exists){S.exempt=[...(s.data().exempt||[])];if(s.data().termStart&&!S._termDoc)S.termStart=s.data().termStart;lsSave();render()}});
     db.doc('settings/term').onSnapshot(s=>{if(s.exists&&s.data().termStart){S._termDoc=true;S.termStart=s.data().termStart;lsSave();render()}});
@@ -345,21 +365,21 @@ setDate(ymd(new Date()));
 };</script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {initializeFirestore,persistentLocalCache,memoryLocalCache,doc,setDoc,deleteDoc,collection,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {initializeFirestore,persistentLocalCache,memoryLocalCache,writeBatch,doc,setDoc,deleteDoc,collection,onSnapshot,arrayUnion,arrayRemove} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,setPersistence,browserLocalPersistence,inMemoryPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 const app=initializeApp(window.FIREBASE_CONFIG);
 const fs=initializeFirestore(app,{localCache:persistentLocalCache()});
 const auth=getAuth(app);setPersistence(auth,browserLocalPersistence).catch(()=>{});
 const wrapQ=q=>({metadata:{fromCache:q.metadata.fromCache},docs:q.docs.map(d=>({id:d.id,data:()=>d.data()}))});
 const store={
-  doc:p=>{const r=doc(fs,p);return{set:v=>setDoc(r,v),delete:()=>deleteDoc(r),onSnapshot:cb=>onSnapshot(r,s=>cb({exists:s.exists(),data:()=>s.data()||{}}))}},
+  doc:p=>{const r=doc(fs,p);return{set:v=>setDoc(r,v),add:n=>setDoc(r,{names:arrayUnion(n)},{merge:true}),rm:n=>setDoc(r,{names:arrayRemove(n)},{merge:true}),delete:()=>deleteDoc(r),onSnapshot:cb=>onSnapshot(r,s=>cb({exists:s.exists(),data:()=>s.data()||{}}))}},
   collection:c=>({onSnapshot:cb=>onSnapshot(collection(fs,c),q=>cb(wrapQ(q)))})
 };
 let ADM=null;
 window.fbAdminUnlock=async pw=>{
   if(!ADM){const a=initializeApp(window.FIREBASE_CONFIG,'adm');ADM={auth:getAuth(a),fs:initializeFirestore(a,{localCache:memoryLocalCache()})};await setPersistence(ADM.auth,inMemoryPersistence)}
   await signInWithEmailAndPassword(ADM.auth,'admin@saudalfaisal-intidhar.app',pw);
-  return{doc:p=>{const r=doc(ADM.fs,p);return{set:v=>setDoc(r,v)}}};
+  return{doc:p=>{const r=doc(ADM.fs,p);return{set:v=>setDoc(r,v)}},delMany:async ps=>{for(let i=0;i<ps.length;i+=400){const b=writeBatch(ADM.fs);ps.slice(i,i+400).forEach(p=>b.delete(doc(ADM.fs,p)));await b.commit()}}};
 };
 window.fbAdminLock=async()=>{if(ADM)await signOut(ADM.auth)};
 const L=document.getElementById('login'),E=document.getElementById('lerr');
