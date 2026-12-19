@@ -141,7 +141,7 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 <p class="fine" id="tallynote"></p>
 
 <details><summary>معلمون مستثنون من الانتظار</summary><p class="fine">من تختاره هنا لا يظهر في قوائم البدلاء (تكليف، ظرف خاص…).</p><div class="exl" id="exl"></div></details>
-<details id="admbox"><summary>إعدادات المدير</summary><form id="admlock" class="adm"><p class="fine">هذه الإعدادات تؤثر على كل المستخدمين، ولا تُفتح إلا بكلمة مرور المدير.</p><input id="admpw" type="password" autocomplete="off" placeholder="كلمة مرور المدير" dir="ltr" aria-label="كلمة مرور المدير" required><button type="submit" id="admbtn">فتح الإعدادات</button><p class="fine" id="admerr" role="alert"></p></form><div id="admpanel" class="adm" hidden><div class="ts"><label>بداية الترم</label><span class="hp" id="hts"></span></div><p class="fine">استيراد الجدول: ارفع ملف الجدول (schedule.json) لتحديثه لكل المستخدمين.</p><input type="file" id="impf" accept=".json,application/json"><p class="fine" id="impmsg"></p><h4>تصفير حصص الانتظار</h4><p class="fine">يحذف حصص الانتظار المسجلة فتعود إحصائية المعلمين إلى الصفر. لا يمكن التراجع عن الحذف.</p><div class="rsr"><select id="rsc" aria-label="مدة التصفير"><option value="w">الأسبوع المعروض</option><option value="t">الترم الحالي</option><option value="all">كل السجل</option></select><select id="rtc" aria-label="المعلم"><option value="">كل المعلمين</option></select></div><label class="chk"><input type="checkbox" id="rsab">حذف تسجيل الغياب للمدة نفسها أيضاً</label><p class="fine" id="rsinfo"></p><button type="button" id="rsbtn">تصفير</button><p class="fine" id="rsmsg" role="status"></p><button type="button" id="admclose">قفل الإعدادات</button></div></details>
+<details id="admbox"><summary>إعدادات المدير</summary><form id="admlock" class="adm"><p class="fine">هذه الإعدادات تؤثر على كل المستخدمين، ولا تُفتح إلا بكلمة مرور المدير.</p><input id="admpw" type="password" autocomplete="off" placeholder="كلمة مرور المدير" dir="ltr" aria-label="كلمة مرور المدير" required><button type="submit" id="admbtn">فتح الإعدادات</button><p class="fine" id="admerr" role="alert"></p></form><div id="admpanel" class="adm" hidden><div class="ts"><label>بداية الترم</label><span class="hp" id="hts"></span></div><h4>الجدول</h4><p class="fine">حمّل الجدول الحالي ملف Excel، وعدّل عليه أو أضف المعلمين الجدد في الصفوف الفارغة، ثم ارفعه هنا ليتحدث لكل المستخدمين.</p><button type="button" id="expbtn">تحميل الجدول الحالي (Excel)</button><input type="file" id="impf" accept=".xlsx,.json"><p class="fine" id="impmsg"></p><h4>تصفير حصص الانتظار</h4><p class="fine">يحذف حصص الانتظار المسجلة فتعود إحصائية المعلمين إلى الصفر. لا يمكن التراجع عن الحذف.</p><div class="rsr"><select id="rsc" aria-label="مدة التصفير"><option value="w">الأسبوع المعروض</option><option value="t">الترم الحالي</option><option value="all">كل السجل</option></select><select id="rtc" aria-label="المعلم"><option value="">كل المعلمين</option></select></div><label class="chk"><input type="checkbox" id="rsab">حذف تسجيل الغياب للمدة نفسها أيضاً</label><p class="fine" id="rsinfo"></p><button type="button" id="rsbtn">تصفير</button><p class="fine" id="rsmsg" role="status"></p><button type="button" id="admclose">قفل الإعدادات</button></div></details>
 <details><summary>عن البيانات</summary><p class="fine">نسخة تجريبية: الجدول مفرّغ من صورة الجدول العام المعلّق، وقد تحتوي بعض الخانات أخطاء قراءة. الحصة السابعة يوم الخميس مقصوصة من الصورة فلا تُحسب. التحقق: لا يوجد فصل مسند لمعلمين اثنين في نفس الحصة. ترتيب البدلاء: الأقل انتظاراً هذا الأسبوع ثم في الترم، ثم الأقل حصصاً اليوم، مع تجنّب أربع حصص متتالية وتقديم من يدرّس نفس الفصل. ويُقدَّم من لديه حصة قريبة من الحصة المطلوبة قبلها أو بعدها.</p><p class="fine" id="dbnote"></p></details>
 </main>
 <div class="bar" id="bar"><div class="wrap"><button id="copy">نسخ رسالة الواتساب</button><button id="clr">مسح غياب اليوم</button><button id="logout" type="button" style="flex:0 1 auto">خروج</button></div></div>
@@ -150,7 +150,8 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 {
 window.fbStore=window.fbStore||new Promise(r=>window._fbResolve=r);
 let T=[];
-function loadSched(raw){T=raw.map(([n,d])=>({n,s:d.map(x=>x.split('|'))}));T.forEach(t=>t.w=t.s.reduce((a,d)=>a+d.filter(Boolean).length,0))}
+let RAW=null;
+function loadSched(raw){RAW=raw;T=raw.map(([n,d])=>({n,s:d.map(x=>x.split('|'))}));T.forEach(t=>t.w=t.s.reduce((a,d)=>a+d.filter(Boolean).length,0))}
 const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
 const NP=[7,7,6,6,6];
 const PN=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة'];
@@ -328,7 +329,34 @@ document.addEventListener('click',async e=>{
 $('q').addEventListener('input',suggest);
 $('admlock').addEventListener('submit',async e=>{e.preventDefault();$('admerr').textContent='';const b=$('admbtn');b.disabled=true;try{S.adm=await window.fbAdminUnlock($('admpw').value);$('admlock').hidden=true;$('admpanel').hidden=false;render()}catch(err){$('admerr').textContent=/invalid|wrong|credential/.test(err.code||'')?'كلمة مرور المدير غير صحيحة':'تعذر الفتح، تحقق من الاتصال'}$('admpw').value='';b.disabled=false});
 $('admclose').addEventListener('click',async()=>{S.adm=null;try{await window.fbAdminLock()}catch(e){}$('admpanel').hidden=true;$('admlock').hidden=false;$('rsmsg').textContent='';$('admbox').open=false;$('hts').innerHTML='';render()});
-$('impf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f||!S.adm)return;try{const raw=JSON.parse(await f.text());if(!Array.isArray(raw)||!raw.length||!Array.isArray(raw[0][1])||raw[0][1].length!==5)throw 0;await S.adm.doc('config/schedule').set({rows:JSON.stringify(raw),at:Date.now()});$('impmsg').textContent='تم رفع الجدول: '+ar(raw.length)+' معلم'}catch(_){$('impmsg').textContent='الملف غير صالح'}e.target.value=''});
+// ملف Excel للجدول: صف لكل معلم، و7 أعمدة لكل يوم (الحصص 1–7). الخلية: الصف/الشعبة مثل 1/6، أو رقم وحرف مثل 2ش و3د و1خ، وتُترك فارغة للحصة الحرة
+const XL=()=>window.XLSX?Promise.resolve(window.XLSX):new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=()=>r(window.XLSX);s.onerror=()=>j(new Error('xlsx'));document.head.appendChild(s)});
+const CELL=/^(\d+\/\d+|\d+[خشد])$/;
+async function expSched(){
+  const X=await XL();const H=['المعلم'];for(let d=0;d<5;d++)for(let p=0;p<7;p++)H.push(DN[d]+' '+(p+1));
+  const rows=[H,...(RAW||[]).map(([n,dd])=>[n,...dd.flatMap(x=>{const a=x.split('|');return Array.from({length:7},(_,i)=>a[i]||'')})])];
+  for(let i=0;i<30;i++)rows.push(Array(H.length).fill(''));
+  const ws={};rows.forEach((r,R)=>r.forEach((v,C)=>{ws[X.utils.encode_cell({r:R,c:C})]={t:'s',v:String(v),z:'@'}}));
+  ws['!ref']=X.utils.encode_range({s:{r:0,c:0},e:{r:rows.length-1,c:H.length-1}});ws['!cols']=[{wch:22},...Array(35).fill({wch:8})];
+  const help=[['طريقة التعبئة'],['صف لكل معلم، والاسم في العمود الأول. أضف المعلمين الجدد في الصفوف الفارغة أسفل الجدول.'],['لكل يوم 7 أعمدة للحصص من 1 إلى 7. الأحد والاثنين 7 حصص، والثلاثاء إلى الخميس 6 حصص.'],['اكتب في خانة الحصة الصف والشعبة مثل 1/6 أو 2/3، أو رقماً وحرفاً مثل 2ش (شرعي) و3د (إداري) و1خ (خاص).'],['اترك الخانة فارغة إذا كانت الحصة فراغاً.'],['لا تغيّر ترتيب الأعمدة ولا صف العناوين، ولا تحذف هذه الورقة أو الورقة الأولى.']];
+  const wb=X.utils.book_new();wb.Workbook={Views:[{RTL:true}]};X.utils.book_append_sheet(wb,ws,'الجدول');const hs=X.utils.aoa_to_sheet(help);hs['!cols']=[{wch:90}];X.utils.book_append_sheet(wb,hs,'التعليمات');
+  X.writeFile(wb,'جدول المعلمين.xlsx');
+}
+async function readSched(f){
+  if(/\.json$/i.test(f.name)){const raw=JSON.parse(await f.text());if(!Array.isArray(raw)||!raw.length||!Array.isArray(raw[0][1])||raw[0][1].length!==5)throw new Error('الملف غير صالح');return raw}
+  const X=await XL();const wb=X.read(new Uint8Array(await f.arrayBuffer()),{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];
+  const a=X.utils.sheet_to_json(ws,{header:1,raw:false,defval:''});const bad=[],seen=new Set(),raw=[];
+  for(let r=1;r<a.length;r++){const row=a[r];const n=String(row[0]||'').replace(/\s+/g,' ').trim();
+    if(!n){if(row.some(v=>String(v).trim()))bad.push(`الصف ${ar(r+1)}: فيه حصص بلا اسم معلم`);continue}
+    if(seen.has(n)){bad.push(`«${n}» مكرر`);continue}seen.add(n);
+    const days=[];for(let d=0;d<5;d++){const ps=[];for(let p=0;p<7;p++){const v=String(row[1+d*7+p]??'').replace(/\s+/g,'');if(v&&!CELL.test(v))bad.push(`${n} – ${DN[d]} الحصة ${ar(p+1)}: «${v}»`);ps.push(v)}days.push(ps.join('|'))}
+    raw.push([n,days])}
+  if(!raw.length)bad.push('لا يوجد أي معلم في الملف');
+  if(bad.length)throw new Error('لم يُرفع الجدول. صحّح ما يلي ثم ارفعه مجدداً: '+bad.slice(0,6).join('، ')+(bad.length>6?` و${ar(bad.length-6)} غيرها`:''));
+  return raw;
+}
+$('expbtn').addEventListener('click',async()=>{if(!S.adm)return;if(!RAW){$('impmsg').textContent='الجدول لم يُحمّل بعد';return}try{await expSched()}catch(e){$('impmsg').textContent='تعذر تجهيز ملف Excel، تحقق من الاتصال'}});
+$('impf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f||!S.adm)return;$('impmsg').textContent='جارٍ قراءة الملف…';try{const raw=await readSched(f);await S.adm.doc('config/schedule').set({rows:JSON.stringify(raw),at:Date.now()});$('impmsg').textContent='تم رفع الجدول: '+ar(raw.length)+' معلم'}catch(err){$('impmsg').textContent=err&&err.message&&err.message!=='xlsx'?err.message:'تعذر قراءة الملف، تحقق من الاتصال'}e.target.value=''});
 $('rsbtn').addEventListener('click',async()=>{const b=$('rsbtn');if(!S.adm)return;const r=rsSel();if(!r.keys.length&&!r.ab.length)return;
   if(!b.dataset.sure){b.dataset.sure='1';b.textContent=`اضغط مرة ثانية لتأكيد حذف ${ar(r.keys.length)} حصة`;clearTimeout(b._t);b._t=setTimeout(()=>{b.dataset.sure='';b.textContent='تصفير';rsInfo()},5000);return}
   clearTimeout(b._t);b.dataset.sure='';b.disabled=true;b.textContent='جارٍ التصفير…';$('rsmsg').textContent='';
