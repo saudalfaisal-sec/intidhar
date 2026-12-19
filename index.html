@@ -282,8 +282,8 @@ function render(){
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===S.tab));if(S.adm)hpick($('hts'),S.termStart,v=>{S.termStart=v;saveTerm();render()});
   const cnt={};for(const v of Object.values(S.subs))if(v.date>=wf&&v.date<=wt)cnt[v.sub]=(cnt[v.sub]||0)+1;
   const arr=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...arr.map(a=>a[1]));
-  $('tally').innerHTML=arr.length?arr.map(([n,c])=>`<div class="tr"><span>${esc(n)}</span><i style="width:${c/mx*100}%"></i><span>${ar(c)}</span></div>`).join(''):`<p class="fine">لا توجد حصص انتظار مسجلة ${tw?'هذا الأسبوع':'في هذا الترم'}.</p>`;
-  const tot=arr.reduce((a,x)=>a+x[1],0),zero=T.length-arr.length-S.exempt.filter(n=>!cnt[n]).length;
+  $('tally').innerHTML=arr.length?arr.map(([n,c])=>`<div class="tr"><span>${esc(n)}${T.some(x=>x.n===n)?'':' <small class="fine">(خارج الجدول)</small>'}</span><i style="width:${c/mx*100}%"></i><span>${ar(c)}</span></div>`).join(''):`<p class="fine">لا توجد حصص انتظار مسجلة ${tw?'هذا الأسبوع':'في هذا الترم'}.</p>`;
+  const tot=arr.reduce((a,x)=>a+x[1],0),zero=T.filter(x=>!cnt[x.n]&&!S.exempt.includes(x.n)).length;
   $('tallynote').textContent=(tw?`من ${fd(wf0)} إلى ${fd(wt0)}`:`منذ ${fd(S.termStart)}`)+` · المجموع ${ar(tot)} حصة · ${ar(Math.max(0,zero))} معلم بلا انتظار`;
   rsInfo();
   $('exl').innerHTML=T.map((t,i)=>`<label><input type="checkbox" data-ex="${i}" ${S.exempt.includes(t.n)?'checked':''}>${esc(t.n)}</label>`).join('');
