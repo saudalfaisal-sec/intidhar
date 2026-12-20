@@ -221,6 +221,8 @@ function candidates(abs,p,cls){
   const taken=new Set(Object.values(S.subs).filter(v=>v.date===today&&v.p===p).map(v=>v.sub));
   const out=[];
   const LP=NP[d]-1;
+  // آخر حصة للفصل تُقدَّم مرة واحدة في اليوم: إن استُخدمت في حصة أخرى فلا تقديم هنا
+  const usedLP=Object.values(S.subs).some(v=>v.date===today&&v.cls===cls&&v.last>=0&&v.p!==p);
   for(const t of T){
     if(absent.has(t.n)||S.exempt.includes(t.n)||taken.has(t.n))continue;
     const row=t.s[d];
@@ -232,7 +234,7 @@ function candidates(abs,p,cls){
     const busy=i=>i>=0&&i<NP[d]&&(row[i]||Object.values(S.subs).some(v=>v.date===today&&v.sub===t.n&&v.p===i));
     let run=1,i=p-1;while(busy(i)){run++;i--}i=p+1;while(busy(i)){run++;i++}
     let near=9;for(let i=0;i<NP[d];i++)if(i!==p&&busy(i))near=Math.min(near,Math.abs(i-p));
-    const same=t.s.some(dd=>dd.includes(cls));const lp=(LP>p&&row[LP]===cls)?LP:-1;
+    const same=t.s.some(dd=>dd.includes(cls));const lp=(LP>p&&row[LP]===cls&&!usedLP)?LP:-1;
     let sc=-10*wk-6*(load+tsub)+(same?12:0)-(run>=4?40:run===3?12:0)-5*(near-1)-3*tm+(lp>=0?20:0);
     out.push({lp,near,tm,n:t.n,load,tsub,wk,run,same,sc,w:t.w,strip:stripOf(t,d,p)});
   }
@@ -270,7 +272,8 @@ function render(){
           body=`<div class="cands">`+cs.slice(0,lim).map(x=>`<button type="button" class="cand" data-k="${esc(k)}" data-s="${esc(x.n)}" data-p="${p}" data-c="${esc(c)}" data-l="${x.lp}"><span class="top"><span class="nm${x.w>=20?' hv':''}">${esc(x.n)}</span><span class="tags">${x.near===1?'<span class="tag good">حصة ملاصقة</span>':''}<span class="tag${x.w>=20?' heavy':''}">${ar(x.w)} بالأسبوع</span>${x.lp>=0?`<span class="tag good">${PN[x.lp].replace('ال','').replace('ة','ة')}</span>`:x.same?'<span class="tag good">يدرّس الفصل</span>':''}<span class="tag">${ar(x.load+x.tsub)} اليوم</span><span class="tag${x.wk?' warn':''}">${ar(x.wk)} انتظار هذا الأسبوع</span><span class="tag">${ar(x.tm)} انتظار بالترم</span>${x.run>=3?`<span class="tag warn">${ar(x.run)} متتالية</span>`:''}</span></span>${x.strip}</button>`).join('')+`</div>`+
           (cs.length>lim?`<button type="button" class="more" data-more="${esc(k)}">عرض الكل (${ar(cs.length)})</button>`:'')+(cs.length?'':`<p class="fine">${all.length?'لا أحد يطابق الفلاتر.':'لا يوجد معلم متاح في هذه الحصة.'}</p>`)+(hid?`<p class="fine">أخفت الفلاتر ${ar(hid)} معلم. <button type="button" class="more" data-freset="1">إلغاء الفلاتر</button></p>`:'');
         }
-        return `<div class="per"><div class="ph"><b>الحصة ${PN[p]}</b><span class="cls">${clsTxt(c)}</span></div>${body}</div>`;
+        const u=v?null:Object.values(S.subs).find(x=>x.date===date&&x.cls===c&&x.last>=0&&x.p!==p);const un=u?`<p class="fine">${PN[u.last]} لهذا الفصل مقدَّمة للحصة ${PN[u.p]} (أ. ${esc(u.sub)})، فلا تقديم في هذه الحصة.</p>`:'';
+        return `<div class="per"><div class="ph"><b>الحصة ${PN[p]}</b><span class="cls">${clsTxt(c)}</span></div>${un}${body}</div>`;
       }).join('')+`</section>`;
     }).join('');
     $('bar').style.display='block';
