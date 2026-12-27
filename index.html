@@ -24,7 +24,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </head>
 <body>
 <style>
-#login{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px}#login[hidden]{display:none!important}[hidden]{display:none!important}.adm{display:grid;gap:10px;margin-top:8px}.adm select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;padding:0 10px;font-size:16px}.adm h4{margin:12px 0 0;font-size:17px}.adm .rsr{display:flex;gap:8px;flex-wrap:wrap}.adm .rsr select{flex:1 1 180px}.adm .chk{display:flex;gap:8px;align-items:center;font-size:15px}#rsbtn{border-color:var(--co);color:var(--co);font-weight:700}#rsbtn[data-sure="1"]{background:var(--co);color:#2a0d07}.adm input[type=password]{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;padding:0 12px;font-size:16px}
+#login{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px}#login[hidden]{display:none!important}[hidden]{display:none!important}.adm{display:grid;gap:10px;margin-top:8px}.adm select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;padding:0 10px;font-size:16px}.impn{margin:0;padding:10px 26px 10px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);display:grid;gap:4px}.adm h4{margin:12px 0 0;font-size:17px}.adm .rsr{display:flex;gap:8px;flex-wrap:wrap}.adm .rsr select{flex:1 1 180px}.adm .chk{display:flex;gap:8px;align-items:center;font-size:15px}#rsbtn{border-color:var(--co);color:var(--co);font-weight:700}#rsbtn[data-sure="1"]{background:var(--co);color:#2a0d07}.adm input[type=password]{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;padding:0 12px;font-size:16px}
 #login form{width:min(380px,100%);display:grid;gap:12px;border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card)}
 #login h2{margin:0;font-size:24px}
 #login input{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
@@ -141,9 +141,9 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 <p class="fine" id="tallynote"></p>
 
 <details><summary>معلمون مستثنون من الانتظار</summary><p class="fine">من تختاره هنا لا يظهر في قوائم البدلاء (تكليف، ظرف خاص…).</p><div class="exl" id="exl"></div></details>
-<details id="admbox"><summary>إعدادات المدير</summary><form id="admlock" class="adm"><p class="fine">هذه الإعدادات تؤثر على كل المستخدمين، ولا تُفتح إلا بكلمة مرور المدير.</p><input id="admpw" type="password" autocomplete="off" placeholder="كلمة مرور المدير" dir="ltr" aria-label="كلمة مرور المدير" required><button type="submit" id="admbtn">فتح الإعدادات</button><p class="fine" id="admerr" role="alert"></p></form><div id="admpanel" class="adm" hidden><div class="ts"><label>بداية الترم</label><span class="hp" id="hts"></span></div><h4>الجدول</h4><p class="fine">حمّل الجدول الحالي ملف Excel، وعدّل عليه أو أضف المعلمين الجدد في الصفوف الفارغة، ثم ارفعه هنا ليتحدث لكل المستخدمين.</p><button type="button" id="expbtn">تحميل الجدول الحالي (Excel)</button><input type="file" id="impf" accept=".xlsx,.json"><p class="fine" id="impmsg"></p><h4>تصفير حصص الانتظار</h4><p class="fine">يحذف حصص الانتظار المسجلة فتعود إحصائية المعلمين إلى الصفر. لا يمكن التراجع عن الحذف.</p><div class="rsr"><select id="rsc" aria-label="مدة التصفير"><option value="w">الأسبوع المعروض</option><option value="t">الترم الحالي</option><option value="all">كل السجل</option></select><select id="rtc" aria-label="المعلم"><option value="">كل المعلمين</option></select></div><label class="chk"><input type="checkbox" id="rsab">حذف تسجيل الغياب للمدة نفسها أيضاً</label><p class="fine" id="rsinfo"></p><button type="button" id="rsbtn">تصفير</button><p class="fine" id="rsmsg" role="status"></p><button type="button" id="admclose">قفل الإعدادات</button></div></details>
+<details id="admbox"><summary>إعدادات المدير</summary><form id="admlock" class="adm"><p class="fine">هذه الإعدادات تؤثر على كل المستخدمين، ولا تُفتح إلا بكلمة مرور المدير.</p><input id="admpw" type="password" autocomplete="off" placeholder="كلمة مرور المدير" dir="ltr" aria-label="كلمة مرور المدير" required><button type="submit" id="admbtn">فتح الإعدادات</button><p class="fine" id="admerr" role="alert"></p></form><div id="admpanel" class="adm" hidden><div class="ts"><label>بداية الترم</label><span class="hp" id="hts"></span></div><h4>الجدول</h4><p class="fine">ارفع ملف «الجدول العام» (Excel) بنموذجه المعتمد كما هو: الشعبة ثم الصف مثل <bdi dir=ltr>5-1</bdi>. أو حمّل الجدول الحالي بالنموذج نفسه وعدّل عليه ثم ارفعه، فيتحدث لكل المستخدمين.</p><button type="button" id="expbtn">تحميل الجدول الحالي (Excel)</button><input type="file" id="impf" accept=".xlsx,.json"><p class="fine" id="impmsg" role="status"></p><ul class="fine impn" id="impnote" hidden></ul><h4>تصفير حصص الانتظار</h4><p class="fine">يحذف حصص الانتظار المسجلة فتعود إحصائية المعلمين إلى الصفر. لا يمكن التراجع عن الحذف.</p><div class="rsr"><select id="rsc" aria-label="مدة التصفير"><option value="w">الأسبوع المعروض</option><option value="t">الترم الحالي</option><option value="all">كل السجل</option></select><select id="rtc" aria-label="المعلم"><option value="">كل المعلمين</option></select></div><label class="chk"><input type="checkbox" id="rsab">حذف تسجيل الغياب للمدة نفسها أيضاً</label><p class="fine" id="rsinfo"></p><button type="button" id="rsbtn">تصفير</button><p class="fine" id="rsmsg" role="status"></p><button type="button" id="admclose">قفل الإعدادات</button></div></details>
 <details id="pwbox"><summary>تغيير كلمة المرور</summary><form id="pwform" class="adm"><p class="fine">لحسابك الذي دخلت به: <b id="pwuser" dir="ltr"></b></p><input id="pwold" type="password" autocomplete="current-password" placeholder="كلمة المرور الحالية" aria-label="كلمة المرور الحالية" dir="ltr" required><input id="pwnew" type="password" autocomplete="new-password" placeholder="كلمة المرور الجديدة (6 أحرف على الأقل)" aria-label="كلمة المرور الجديدة" dir="ltr" required><input id="pwnew2" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور الجديدة" aria-label="تأكيد كلمة المرور الجديدة" dir="ltr" required><button type="submit" id="pwbtn">حفظ كلمة المرور الجديدة</button><p class="fine" id="pwmsg" role="status"></p></form></details>
-<details><summary>عن البيانات</summary><p class="fine">نسخة تجريبية: الجدول مفرّغ من صورة الجدول العام المعلّق، وقد تحتوي بعض الخانات أخطاء قراءة. الحصة السابعة يوم الخميس مقصوصة من الصورة فلا تُحسب. التحقق: لا يوجد فصل مسند لمعلمين اثنين في نفس الحصة. ترتيب البدلاء: الأقل انتظاراً هذا الأسبوع ثم في الترم، ثم الأقل حصصاً اليوم، مع تجنّب أربع حصص متتالية وتقديم من يدرّس نفس الفصل. ويُقدَّم من لديه حصة قريبة من الحصة المطلوبة قبلها أو بعدها.</p><p class="fine" id="dbnote"></p></details>
+<details><summary>عن البيانات</summary><p class="fine">الجدول يُرفع من ملف «الجدول العام» (Excel) في إعدادات المدير. ترتيب البدلاء: من يقدّم حصته الأخيرة لنفس الفصل أولاً، ثم الأقل مجموعاً في الأسبوع (النصاب مع حصص الانتظار)، ويتأخر من يصير عنده أربع حصص متتالية. وتُفضَّل الحصة الملاصقة: بعد حصة المعلم أولاً ثم قبلها. لا يأخذ المعلم انتظارين في يوم واحد. التقديم لا يُحسب في مجموع الأسبوع، ومن بلغ مجموعه الحد (٢٠) لا يظهر بقية الأسبوع إلا في التقديم الملاصق، وكذلك من عنده أكثر من ٣ حصص في اليوم. ومن أخذ انتظاراً هذا الأسبوع لا يظهر ما دامت خانة «بلا انتظار هذا الأسبوع» فعالة. هذه الخانات تتغير من شريط الفلاتر، وتعود عند تحديث الصفحة.</p><p class="fine" id="dbnote"></p></details>
 </main>
 <div class="bar" id="bar"><div class="wrap"><button id="copy">نسخ رسالة الواتساب</button><button id="clr">مسح غياب اليوم</button><button id="logout" type="button" style="flex:0 1 auto">خروج</button></div></div>
 
@@ -152,6 +152,7 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 window.fbStore=window.fbStore||new Promise(r=>window._fbResolve=r);
 let T=[];
 let RAW=null;
+// كل صف: [الاسم، حصص الأيام، {m: المادة، q: النصاب}]، والعنصر الثالث اختياري ويُستخدم عند تحميل الملف فقط
 function loadSched(raw){RAW=raw;T=raw.map(([n,d])=>({n,s:d.map(x=>x.split('|'))}));T.forEach(t=>t.w=t.s.reduce((a,d)=>a+d.filter(Boolean).length,0))}
 const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
 const NP=[7,7,6,6,6];
@@ -230,25 +231,29 @@ function candidates(abs,p,cls){
     const load=row.filter(Boolean).length;
     if(!load)continue;
     const tsub=Object.values(S.subs).filter(v=>v.date===today&&v.sub===t.n).length;
-    const wk=subsCount(t.n,wf,wt),tm=subsCount(t.n,S.termStart,'9999-12-31');
+    // مجموع الأسبوع = النصاب + انتظار الأسبوع، والتقديم لا يُحسب لأن الحصة انتقلت ولم تزد
+    const wk=subsCount(t.n,wf,wt),tot=t.w+Object.values(S.subs).filter(v=>v.sub===t.n&&v.date>=wf&&v.date<=wt&&!(v.last>=0)).length,tm=subsCount(t.n,S.termStart,'9999-12-31');
     const busy=i=>i>=0&&i<NP[d]&&(row[i]||Object.values(S.subs).some(v=>v.date===today&&v.sub===t.n&&v.p===i));
-    let run=1,i=p-1;while(busy(i)){run++;i--}i=p+1;while(busy(i)){run++;i++}
+    const lp=(LP>p&&row[LP]===cls&&!usedLP)?LP:-1,bz=i=>i!==lp&&busy(i); // الحصة المقدَّمة تفرغ فلا تُعد من المتتالية
+    let run=1,i=p-1;while(bz(i)){run++;i--}i=p+1;while(bz(i)){run++;i++}
     let near=9;for(let i=0;i<NP[d];i++)if(i!==p&&busy(i))near=Math.min(near,Math.abs(i-p));
-    const same=t.s.some(dd=>dd.includes(cls));const lp=(LP>p&&row[LP]===cls&&!usedLP)?LP:-1;
-    let sc=-10*wk-6*(load+tsub)+(same?12:0)-(run>=4?40:run===3?12:0)-5*(near-1)-3*tm+(lp>=0?20:0);
-    out.push({lp,near,tm,n:t.n,load,tsub,wk,run,same,sc,w:t.w,strip:stripOf(t,d,p)});
+    const same=t.s.some(dd=>dd.includes(cls)),adj=busy(p-1)?0:busy(p+1)?1:2, // 0: الانتظار بعد حصته مباشرة (الأفضل)، 1: قبلها، 2: غير ملاصق
+      adv=lp>=0&&adj<2,rank=lp>=0?adj:run>=4?4:3;
+    const sc=-10*wk-6*(load+tsub)+(same?12:0)-(run>=4?40:run===3?12:0)-5*(near-1)-3*tm;
+    out.push({adj,adv,rank,tot,lp,near,tm,n:t.n,load,tsub,wk,run,same,sc,w:t.w,strip:stripOf(t,d,p)});
   }
-  return out.sort((a,b)=>b.sc-a.sc||a.n.localeCompare(b.n,'ar'));
+  // الترتيب: التقديم أولاً (بعد حصته، ثم قبلها، ثم غير الملاصق)، ثم الأقل مجموعاً في الأسبوع (ويتأخر من يصير عنده ٤ متتالية)، وعند التساوي يُفضَّل الملاصق ثم القواعد الأخرى
+  return out.sort((a,b)=>a.tsub-b.tsub||a.rank-b.rank||a.tot-b.tot||a.adj-b.adj||b.sc-a.sc||a.n.localeCompare(b.n,'ar'));
 }
 
 function stripOf(t,d,p){const today=S.date;let h='';for(let i=0;i<NP[d];i++){const c=t.s[d][i];const sb=Object.values(S.subs).find(v=>v.date===today&&v.sub===t.n&&v.p===i);if(i===p)h+=`<span class="cur">${ar(i+1)}</span>`;else if(c)h+=`<span class="on">${ar(c)}</span>`;else if(sb)h+=`<span class="sb">انتظ</span>`;else h+=`<span>${ar(i+1)}</span>`}return `<div class="strip" aria-label="جدول اليوم">${h}</div>`}
 const FL=[['last','تقديم حصة'],['adj','حصة ملاصقة'],['same','يدرّس الفصل'],['norun','بدون ٣ متتالية'],['nowk','بلا انتظار هذا الأسبوع']];
-let F={};try{F=JSON.parse(localStorage.getItem(LS+'-flt')||'{}')}catch(_){}if(F.wmax===undefined)F.wmax=20;delete F.light;
+let F={};try{F=JSON.parse(localStorage.getItem(LS+'-flt')||'{}')}catch(_){}F.wmax=20;F.max=3;F.nowk=true;delete F.light; // هذه الثلاثة تعود عند تحديث الصفحة: أقل من 20 بالأسبوع، 3 حصص اليوم، بلا انتظار هذا الأسبوع
 const saveF=()=>{try{localStorage.setItem(LS+'-flt',JSON.stringify(F))}catch(_){}};
 const nF=()=>FL.filter(([k])=>F[k]).length+(F.max?1:0)+(F.wmax?1:0);
-function pass(x,c){if(F.wmax&&x.w>=F.wmax&&x.lp<0)return false;if(F.adj&&x.near!==1)return false;if(F.same&&!x.same)return false;if(F.last&&x.lp<0)return false;if(F.norun&&x.run>=3)return false;if(F.nowk&&x.wk)return false;if(F.max&&x.load+x.tsub>F.max)return false;return true}
-function fltBar(){return `<div class="flt" role="group" aria-label="فلاتر البدلاء"><b>فلاتر:</b>`+FL.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${!!F[k]}">${l}</button>`).join('')+`<select id="fwmax" aria-label="حد حصص الأسبوع"><option value="0">كل الأنصبة</option>${[16,18,20,22].map(n=>`<option value="${n}" ${F.wmax==n?'selected':''}>أقل من ${ar(n)} بالأسبوع</option>`).join('')}</select><select id="fmax" aria-label="حد حصص اليوم"><option value="">كل حصص اليوم</option>${[2,3,4].map(n=>`<option value="${n}" ${F.max==n?'selected':''}>${ar(n)} حصص اليوم أو أقل</option>`).join('')}</select>${nF()?`<button type="button" class="reset" data-freset="1">إلغاء الفلاتر</button>`:''}</div>`}
-const shown={};
+function pass(x,c){if(F.wmax&&x.tot>=F.wmax&&!x.adv)return false;if(F.adj&&x.near!==1)return false;if(F.same&&!x.same)return false;if(F.last&&x.lp<0)return false;if(F.norun&&x.run>=3)return false;if(F.nowk&&x.tot>x.w&&!x.adv)return false;if(F.max&&x.load+x.tsub>F.max&&!x.adv)return false;return true}
+function fltBar(){return `<div class="flt" role="group" aria-label="فلاتر البدلاء"><b>فلاتر:</b>`+FL.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${!!F[k]}">${l}</button>`).join('')+`<select id="fmax" aria-label="حد حصص اليوم"><option value="">كل حصص اليوم</option>${[2,3,4].map(n=>`<option value="${n}" ${F.max==n?'selected':''}>${ar(n)} حصص اليوم أو أقل</option>`).join('')}</select><select id="fwmax" aria-label="حد حصص الأسبوع"><option value="0">كل الأنصبة</option>${[16,18,20,22].map(n=>`<option value="${n}" ${F.wmax==n?'selected':''}>أقل من ${ar(n)} بالأسبوع</option>`).join('')}</select>${nF()?`<button type="button" class="reset" data-freset="1">إلغاء الفلاتر</button>`:''}</div>`}
+const shown={},twice={}; // twice: حصص سُمح فيها بمن أخذ انتظاراً اليوم لعدم وجود غيره
 const legend=`<p class="legend"><span><i style="background:var(--g)"></i>حصة في جدوله</span><span><i style="background:var(--sbc)"></i>انتظار اليوم</span><span><i style="outline:2px solid var(--co);background:transparent"></i>الحصة المطلوبة</span></p>`;
 function render(){
   const d=S.day,date=S.date;
@@ -268,9 +273,9 @@ function render(){
         let body;
         if(v)body=`<div class="done"><span>البديل: ${esc(v.sub)}${v.last>=0?` · تقديم ${PN[v.last]}`:''}</span><button type="button" data-un="${esc(k)}">تغيير</button></div>`;
         else{
-          const all=candidates(n,p,c),cs=all.filter(x=>pass(x,c)),hid=all.length-cs.length,lim=shown[k]?cs.length:5;
-          body=`<div class="cands">`+cs.slice(0,lim).map(x=>`<button type="button" class="cand" data-k="${esc(k)}" data-s="${esc(x.n)}" data-p="${p}" data-c="${esc(c)}" data-l="${x.lp}"><span class="top"><span class="nm${x.w>=20?' hv':''}">${esc(x.n)}</span><span class="tags">${x.near===1?'<span class="tag good">حصة ملاصقة</span>':''}<span class="tag${x.w>=20?' heavy':''}">${ar(x.w)} بالأسبوع</span>${x.lp>=0?`<span class="tag good">${PN[x.lp].replace('ال','').replace('ة','ة')}</span>`:x.same?'<span class="tag good">يدرّس الفصل</span>':''}<span class="tag">${ar(x.load+x.tsub)} اليوم</span><span class="tag${x.wk?' warn':''}">${ar(x.wk)} انتظار هذا الأسبوع</span><span class="tag">${ar(x.tm)} انتظار بالترم</span>${x.run>=3?`<span class="tag warn">${ar(x.run)} متتالية</span>`:''}</span></span>${x.strip}</button>`).join('')+`</div>`+
-          (cs.length>lim?`<button type="button" class="more" data-more="${esc(k)}">عرض الكل (${ar(cs.length)})</button>`:'')+(cs.length?'':`<p class="fine">${all.length?'لا أحد يطابق الفلاتر.':'لا يوجد معلم متاح في هذه الحصة.'}</p>`)+(hid?`<p class="fine">أخفت الفلاتر ${ar(hid)} معلم. <button type="button" class="more" data-freset="1">إلغاء الفلاتر</button></p>`:'');
+          const all0=candidates(n,p,c),nw=F.nowk,off=l=>{F.nowk=false;const r=l.some(x=>pass(x,c));F.nowk=nw;return r},all=twice[k]?all0:all0.filter(x=>!x.tsub),cs=all.filter(x=>pass(x,c)||(twice[k]&&x.tsub&&off([x]))),wkf=!cs.length&&nw&&off(all),two=!cs.length&&!wkf&&!twice[k]&&off(all0.filter(x=>x.tsub)),hid=all.length-cs.length,lim=shown[k]?cs.length:5;
+          body=`<div class="cands">`+cs.slice(0,lim).map(x=>`<button type="button" class="cand" data-k="${esc(k)}" data-s="${esc(x.n)}" data-p="${p}" data-c="${esc(c)}" data-l="${x.lp}"><span class="top"><span class="nm${x.tot>=20?' hv':''}">${esc(x.n)}</span><span class="tags">${x.lp>=0?`<span class="tag${x.adv?' good':''}">تقديم ${PN[x.lp]}${x.adv?'':' (غير ملاصقة)'}</span>`:''}${x.adj<2?`<span class="tag good">ملاصقة ${x.adj?'قبل':'بعد'} حصته</span>`:''}<span class="tag${x.tot>=20?' heavy':''}">${ar(x.tot)} بالأسبوع${x.tot>x.w?` (نصابه ${ar(x.w)})`:''}</span>${x.lp<0&&x.same?'<span class="tag good">يدرّس الفصل</span>':''}<span class="tag">${ar(x.load+x.tsub)} اليوم</span>${x.tsub?`<span class="tag warn">${ar(x.tsub)} انتظار اليوم</span>`:''}<span class="tag${x.wk?' warn':''}">${ar(x.wk)} انتظار هذا الأسبوع</span><span class="tag">${ar(x.tm)} انتظار بالترم</span>${x.run>=3?`<span class="tag warn">${ar(x.run)} متتالية</span>`:''}</span></span>${x.strip}</button>`).join('')+`</div>`+
+          (cs.length>lim?`<button type="button" class="more" data-more="${esc(k)}">عرض الكل (${ar(cs.length)})</button>`:'')+(cs.length?'':`<p class="fine">${wkf?'كل المتاحين في هذه الحصة أخذوا انتظاراً هذا الأسبوع. <button type="button" class="more" data-f="nowk">إيقاف «بلا انتظار هذا الأسبوع»</button>':two?'كل المتاحين في هذه الحصة أخذوا انتظاراً اليوم.':all.length?'لا أحد يطابق الفلاتر.':'لا يوجد معلم متاح في هذه الحصة.'}${two?` <button type="button" class="more" data-two="${esc(k)}">عرضهم للضرورة</button>`:''}</p>`)+(hid?`<p class="fine">أخفت الفلاتر ${ar(hid)} معلم. <button type="button" class="more" data-freset="1">إلغاء الفلاتر</button></p>`:'');
         }
         const u=v?null:Object.values(S.subs).find(x=>x.date===date&&x.cls===c&&x.last>=0&&x.p!==p);const un=u?`<p class="fine">${PN[u.last]} لهذا الفصل مقدَّمة للحصة ${PN[u.p]} (أ. ${esc(u.sub)})، فلا تقديم في هذه الحصة.</p>`:'';
         return `<div class="per"><div class="ph"><b>الحصة ${PN[p]}</b><span class="cls">${clsTxt(c)}</span></div>${un}${body}</div>`;
@@ -293,15 +298,16 @@ function render(){
   $('exl').innerHTML=T.map((t,i)=>`<label><input type="checkbox" data-ex="${i}" ${S.exempt.includes(t.n)?'checked':''}>${esc(t.n)}</label>`).join('');
 }
 
+// رسالة واحدة لكل غائبي اليوم، مجمّعة تحت اسم كل غائب. النجوم تجعل الخط عريضاً في واتساب
 function msg(){
-  const date=S.date,d=S.day;const lines=[];
+  const date=S.date,d=S.day,out=[];
   for(const n of absOf(date)){
-    const t=T.find(x=>x.n===n);
-    t.s[d].forEach((c,p)=>{if(!c||p>=NP[d])return;const v=S.subs[`${date}|${n}|${p}`];lines.push({p,txt:`الحصة ${PN[p]} – ${clsTxt(c)}: ${v?'أ. '+v.sub+(v.last>=0&&v.last!==undefined?` (تقديم ${PN[v.last]})`:''):'(لم يحدد)'}`})});
+    const ls=T.find(x=>x.n===n).s[d].map((c,p)=>{if(!c||p>=NP[d])return'';const v=S.subs[`${date}|${n}|${p}`];return `▪️ ${PN[p]} (${ar(c)}): ${v?v.sub+(v.last>=0?` – تقديم ${PN[v.last]}`:''):'⚠️ لم يُحدد'}`}).filter(Boolean);
+    if(ls.length)out.push(`🔴 *المعلم الغائب: ${n}*\n`+ls.join('\n'));
   }
-  if(!lines.length)return'';
-  lines.sort((a,b)=>a.p-b.p);
-  return `حصص الانتظار ليوم ${DN[d]} ${fd(date)}\n\n`+lines.map(l=>l.txt).join('\n');
+  if(!out.length)return'';
+  const[y,m,h]=toH(date),[gy,gm,gd]=date.split('-').map(Number);
+  return `*ثانوية سعود الفيصل*\n*إسناد حصص الانتظار*\nاليوم: ${DN[d]}\nالتاريخ: ${h} ${HM[m-1]} ${y}هـ - ${gd}/${gm}/${gy}م\n\n`+out.join('\n\n');
 }
 
 function suggest(){
@@ -325,6 +331,7 @@ document.addEventListener('click',async e=>{
   else if(b.dataset.freset){F={wmax:0};saveF();render()}
   else if(b.dataset.nav!==undefined){const n=+b.dataset.nav;if(!n)setDate(ymd(new Date()));else{const x=parseG(S.date);do{x.setDate(x.getDate()+n)}while(x.getDay()>4);setDate(ymd(x))}}
   else if(b.dataset.tab){S.tab=b.dataset.tab;render()}
+  else if(b.dataset.two){twice[b.dataset.two]=1;render()}
   else if(b.dataset.more){shown[b.dataset.more]=1;render()}
   else if(b.dataset.ex){const n=T[+b.dataset.ex].n;S.exempt=b.checked?[...S.exempt,n]:S.exempt.filter(x=>x!==n);saveExempt();render()}
   else if(b.id==='copy'){try{await navigator.clipboard.writeText(msg());b.textContent='تم النسخ ✓';setTimeout(()=>b.textContent='نسخ رسالة الواتساب',1500)}catch(_){b.textContent='انسخ النص من الأسفل يدوياً'}}
@@ -333,31 +340,81 @@ document.addEventListener('click',async e=>{
 $('q').addEventListener('input',suggest);
 $('admlock').addEventListener('submit',async e=>{e.preventDefault();$('admerr').textContent='';const b=$('admbtn');b.disabled=true;try{S.adm=await window.fbAdminUnlock($('admpw').value);$('admlock').hidden=true;$('admpanel').hidden=false;render()}catch(err){$('admerr').textContent=/invalid|wrong|credential/.test(err.code||'')?'كلمة مرور المدير غير صحيحة':'تعذر الفتح، تحقق من الاتصال'}$('admpw').value='';b.disabled=false});
 $('admclose').addEventListener('click',async()=>{S.adm=null;try{await window.fbAdminLock()}catch(e){}$('admpanel').hidden=true;$('admlock').hidden=false;$('rsmsg').textContent='';$('admbox').open=false;$('hts').innerHTML='';render()});
-// ملف Excel للجدول: صف لكل معلم، و7 أعمدة لكل يوم (الحصص 1–7). الخلية: الصف/الشعبة مثل 1/6، أو رقم وحرف مثل 2ش و3د و1خ، وتُترك فارغة للحصة الحرة
-const XL=()=>window.XLSX?Promise.resolve(window.XLSX):new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=()=>r(window.XLSX);s.onerror=()=>j(new Error('xlsx'));document.head.appendChild(s)});
-const CELL=/^(\d+\/\d+|\d+[خشد])$/;
+// ملف Excel المعتمد هو «الجدول العام»: كل يوم 7 أعمدة تحت اسمه، ثم عدد الحصص والمادة واسم المدرس.
+// الخانة: الشعبة-الصف مثل 5-1 (أول/5)، أو رقم وحرف مثل 2ش و3د و1خ، أو فارغة. وخانة A تُعامل فارغة. وتُحفظ داخلياً صف/شعبة (1/5).
+// أماكن الأعمدة تُعرف من العناوين لا من ترتيبها. ويُقبل أيضاً النموذج القديم (العمود الأول «المعلم»، والخانة 1/5) وملف JSON.
+const XL=()=>window.XLSX?Promise.resolve(window.XLSX):new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js';s.onload=()=>r(window.XLSX);s.onerror=()=>j(new Error('xlsx'));document.head.appendChild(s)});
+const CELL=/^([1-3]\/\d{1,2}|[1-3][خشد])$/;
+const nk=s=>String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,'');
+const clean=v=>String(v??'').replace(/\s+/g,' ').trim();
+const flip=c=>c.includes('/')?c.split('/').reverse().join('-'):c;
+function showNotes(a){const u=$('impnote');u.hidden=!a.length;u.innerHTML=a.map(x=>`<li>${esc(x)}</li>`).join('')}
 async function expSched(){
-  const X=await XL();const H=['المعلم'];for(let d=0;d<5;d++)for(let p=0;p<7;p++)H.push(DN[d]+' '+(p+1));
-  const rows=[H,...(RAW||[]).map(([n,dd])=>[n,...dd.flatMap(x=>{const a=x.split('|');return Array.from({length:7},(_,i)=>a[i]||'')})])];
-  for(let i=0;i<30;i++)rows.push(Array(H.length).fill(''));
-  const ws={};rows.forEach((r,R)=>r.forEach((v,C)=>{ws[X.utils.encode_cell({r:R,c:C})]={t:'s',v:String(v),z:'@'}}));
-  ws['!ref']=X.utils.encode_range({s:{r:0,c:0},e:{r:rows.length-1,c:H.length-1}});ws['!cols']=[{wch:22},...Array(35).fill({wch:8})];
-  const help=[['طريقة التعبئة'],['صف لكل معلم، والاسم في العمود الأول. أضف المعلمين الجدد في الصفوف الفارغة أسفل الجدول.'],['لكل يوم 7 أعمدة للحصص من 1 إلى 7. الأحد والاثنين 7 حصص، والثلاثاء إلى الخميس 6 حصص.'],['اكتب في خانة الحصة الصف والشعبة مثل 1/6 أو 2/3، أو رقماً وحرفاً مثل 2ش (شرعي) و3د (إداري) و1خ (خاص).'],['اترك الخانة فارغة إذا كانت الحصة فراغاً.'],['لا تغيّر ترتيب الأعمدة ولا صف العناوين، ولا تحذف هذه الورقة أو الورقة الأولى.']];
-  const wb=X.utils.book_new();wb.Workbook={Views:[{RTL:true}]};X.utils.book_append_sheet(wb,ws,'الجدول');const hs=X.utils.aoa_to_sheet(help);hs['!cols']=[{wch:90}];X.utils.book_append_sheet(wb,hs,'التعليمات');
-  X.writeFile(wb,'جدول المعلمين.xlsx');
+  const X=await XL(),E=X.utils.encode_cell,ws={},rows=RAW||[],F0=5,N=rows.length+15,DK='173B49',TL='176B70';
+  const st=(fill,color,o={})=>({font:{name:'Arial',sz:o.sz||10,bold:!!o.b,color:{rgb:color}},...(fill?{fill:{patternType:'solid',fgColor:{rgb:fill}}}:{}),alignment:{horizontal:o.h||'center',vertical:'center',...(o.wrap?{wrapText:true}:{})},...(o.g?{border:Object.fromEntries(['left','right','top','bottom'].map(k=>[k,{style:'thin',color:{rgb:'B8C9CC'}}]))}:{}),...(o.t?{numFmt:'@'}:{})});
+  const put=(r,c,v,s)=>{ws[E({r,c})]={t:typeof v==='number'?'n':'s',v,s,...(s.numFmt?{z:'@'}:{})}};
+  const mg=[],merge=(r,c,r2,c2,v,s)=>{for(let i=r;i<=r2;i++)for(let j=c;j<=c2;j++)put(i,j,'',s);put(r,c,v,s);mg.push({s:{r,c},e:{r:r2,c:c2}})};
+  merge(0,0,0,37,'الجدول العام للفصول بترتيب المدرسين | سعود الفيصل الثانوية',st(DK,'FFFFFF',{sz:16,b:1}));
+  merge(1,0,1,37,'الجدول المعتمد في صفحة حصص الانتظار - '+fd(ymd(new Date())),st(TL,'FFFFFF',{sz:11,b:1}));
+  for(let k=0;k<5;k++){const d=4-k;merge(3,k*7,3,k*7+6,DN[d],st(k%2?TL:DK,'FFFFFF',{sz:12,b:1}));for(let j=0;j<7;j++)put(4,k*7+j,7-j,st(j===6?'CFE3F2':'DDEBEA',DK,{b:1}))}
+  ['عدد الحصص','المادة','اسم المدرس'].forEach((h,i)=>merge(3,35+i,4,35+i,h,st(DK,'FFFFFF',{sz:11,b:1,wrap:1})));
+  for(let i=0;i<N;i++){const[n,dd,x]=rows[i]||['',[]],r=F0+i;let q=0;
+    for(let k=0;k<5;k++){const d=4-k,a=(dd[d]||'').split('|');for(let j=0;j<7;j++){const p=6-j,c=a[p]||'';if(c)q++;put(r,k*7+j,flip(c),st(j===6?'CFE3F2':k%2?'F2F7F7':'FFFFFF','1D3036',{g:1,t:1}))}}
+    put(r,35,n?((x&&x.q)||q):'',st('DCECC9','1D3036',{b:1,g:1}));put(r,36,(x&&x.m)||'',st('EAF0F1','1D3036',{h:'right',g:1,wrap:1}));put(r,37,n,st('EAF0F1','1D3036',{b:1,h:'right',g:1,wrap:1}))}
+  const L=F0+N+1;merge(L,0,L,34,'الرموز:  ش = شرعي    |    د = إداري    |    خ = التربية الخاصة',st('DDEBEA',DK,{sz:11,b:1}));
+  ws['!ref']=X.utils.encode_range({s:{r:0,c:0},e:{r:L,c:37}});ws['!merges']=mg;ws['!cols']=[...Array(35).fill({wch:5.3}),{wch:13},{wch:42},{wch:27}];ws['!rows']=[{hpt:31.5},{hpt:22.5},{hpt:15},{hpt:24},{hpt:21},...Array(N).fill({hpt:21.75})];
+  const help=X.utils.aoa_to_sheet([['طريقة التعبئة'],['صف لكل معلم. أضف المعلمين الجدد في الصفوف الفارغة أسفل الجدول، واحذف صف من خرج من المدرسة.'],['اكتب في خانة الحصة الشعبة ثم الصف: \u200e5-1 تعني الأول شعبة 5، و\u200e2-3 تعني الثالث شعبة 2. أو رقم الصف وحرفه: 2ش (شرعي)، 3د (إداري)، 1خ (تربية خاصة).'],['اترك خانة الفراغ فارغة.'],['الأحد والاثنين 7 حصص، والثلاثاء إلى الخميس 6 حصص.'],['لا تغيّر أسماء الأيام ولا أرقام الحصص ولا عناوين «عدد الحصص» و«المادة» و«اسم المدرس».']]);help['!cols']=[{wch:110}];
+  const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'الجدول العام');X.utils.book_append_sheet(wb,help,'التعليمات');X.writeFile(wb,'الجدول العام.xlsx');
+}
+// يحدد أعمدة النموذج من العناوين: صف فيه «اسم المدرس» وأسماء الأيام، وتحته أرقام الحصص
+function layout(a){
+  const days=DN.map(nk);
+  if(/^(المعلم)$/.test(clean((a[0]||[])[0])))return{old:true,first:1,name:0,cols:DN.map((_,d)=>Array.from({length:7},(_,p)=>1+d*7+p))};
+  for(let r=0;r<Math.min(a.length,20);r++){
+    const h=(a[r]||[]).map(nk),name=h.findIndex(x=>x===nk('اسم المدرس')||x===nk('اسم المعلم'));
+    if(name<0||!h.some(x=>days.includes(x)))continue;
+    const cols=DN.map(()=>[]);let d=-1;
+    for(let c=0;c<Math.max(h.length,(a[r+1]||[]).length);c++){if(h[c])d=days.indexOf(h[c]);const p=+clean((a[r+1]||[])[c]);if(d>=0&&p>=1&&p<=7)cols[d][p-1]=c}
+    const miss=[];cols.forEach((x,i)=>{for(let p=0;p<NP[i];p++)if(x[p]===undefined)miss.push(`${DN[i]} الحصة ${ar(p+1)}`)});
+    if(miss.length)throw new Error('عناوين الجدول ناقصة: '+miss.slice(0,6).join('، '));
+    return{first:r+2,name,q:h.indexOf(nk('عدد الحصص')),m:h.indexOf(nk('المادة')),cols};
+  }
+  return null;
 }
 async function readSched(f){
-  if(/\.json$/i.test(f.name)){const raw=JSON.parse(await f.text());if(!Array.isArray(raw)||!raw.length||!Array.isArray(raw[0][1])||raw[0][1].length!==5)throw new Error('الملف غير صالح');return raw}
-  const X=await XL();const wb=X.read(new Uint8Array(await f.arrayBuffer()),{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];
-  const a=X.utils.sheet_to_json(ws,{header:1,raw:false,defval:''});const bad=[],seen=new Set(),raw=[];
-  for(let r=1;r<a.length;r++){const row=a[r];const n=String(row[0]||'').replace(/\s+/g,' ').trim();
-    if(!n){if(row.some(v=>String(v).trim()))bad.push(`الصف ${ar(r+1)}: فيه حصص بلا اسم معلم`);continue}
-    if(seen.has(n)){bad.push(`«${n}» مكرر`);continue}seen.add(n);
-    const days=[];for(let d=0;d<5;d++){const ps=[];for(let p=0;p<7;p++){const v=String(row[1+d*7+p]??'').replace(/\s+/g,'');if(v&&!CELL.test(v))bad.push(`${n} – ${DN[d]} الحصة ${ar(p+1)}: «${v}»`);ps.push(v)}days.push(ps.join('|'))}
-    raw.push([n,days])}
+  if(/\.json$/i.test(f.name)){const raw=JSON.parse(await f.text());if(!Array.isArray(raw)||!raw.length||!Array.isArray(raw[0][1])||raw[0][1].length!==5)throw new Error('الملف غير صالح');return{raw,notes:[]}}
+  const X=await XL(),wb=X.read(new Uint8Array(await f.arrayBuffer()),{type:'array'});let a,lay;
+  for(const sn of wb.SheetNames){const ws=wb.Sheets[sn];if(!ws||!ws['!ref'])continue;const rg=X.utils.decode_range(ws['!ref']);rg.s={r:0,c:0};a=X.utils.sheet_to_json(ws,{header:1,raw:false,defval:'',range:rg,blankrows:true});if(lay=layout(a))break}
+  if(!lay)throw new Error('لم يُرفع الجدول: الملف ليس بنموذج «الجدول العام» (لم أجد عنوان «اسم المدرس» وأسماء الأيام).');
+  const bad=[],notes=[],raw=[],seen=new Set(),known=new Map(T.map(t=>[nk(t.n),t.n])),late=[],quota=[];
+  // يعيد: '' فارغة (ومنها A)، 'صف/شعبة'، أو null إذا كانت غير مفهومة
+  const cell=v=>{v=v.replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x)).replace(/[\s\u200e\u200f\u061c]+/g,'').replace(/[–—−ـ]/g,'-');if(!v)return'';if(/^a$/i.test(v))return lay.old?null:'';if(!lay.old){const m=v.match(/^(\d{1,2})-(\d)$/);if(m)v=m[2]+'/'+m[1];else if(v.includes('/'))return null}return CELL.test(v)?v:null};
+  for(let r=lay.first;r<a.length;r++){
+    const row=a[r],n0=clean(row[lay.name]),v=lay.cols.map(cs=>Array.from({length:7},(_,p)=>clean(cs[p]===undefined?'':row[cs[p]])));
+    if(!n0){if(v.flat().some(x=>x&&cell(x)))bad.push(`الصف ${ar(r+1)}: فيه حصص بلا اسم معلم`);continue}
+    const key=nk(n0);if(seen.has(key)){bad.push(`«${n0}» مكرر`);continue}seen.add(key);
+    const n=known.get(key)||n0,days=[];let cnt=0;
+    v.forEach((ps,d)=>{days.push(ps.map((x,p)=>{const c=cell(x);
+      if(c===null){const dt=/[A-Za-z]{3}|\d+[-\/]\d+[-\/]\d+/.test(x);bad.push(`${n0} – ${DN[d]} الحصة ${ar(p+1)} (الخانة ${X.utils.encode_cell({r,c:lay.cols[d][p]})}): «\u200e${x}»${dt?' حوّلها Excel إلى تاريخ، فاجعل تنسيق الخانة «نص» وأعد كتابتها':''}`);return''}
+      if(c&&p>=NP[d])late.push(`${n0} ${DN[d]}`);
+      if(c)cnt++;return c}).join('|'))});
+    if(lay.old){raw.push([n,days]);continue}
+    const q=parseInt(clean(row[lay.q]),10)||0,m=clean(row[lay.m]);if(q&&q!==cnt)quota.push(`${n0} (المكتوب ${ar(q)} والفعلي ${ar(cnt)})`);
+    raw.push([n,days,{m,q:q||cnt}]);
+  }
   if(!raw.length)bad.push('لا يوجد أي معلم في الملف');
   if(bad.length)throw new Error('لم يُرفع الجدول. صحّح ما يلي ثم ارفعه مجدداً: '+bad.slice(0,6).join('، ')+(bad.length>6?` و${ar(bad.length-6)} غيرها`:''));
-  return raw;
+  // ملاحظات لا تمنع الرفع: فصل عند معلمين أو بلا معلم، نصاب مختلف، أسماء دخلت أو خرجت
+  const all=new Set(raw.flatMap(([,d])=>d.flatMap(x=>x.split('|').filter(Boolean))));
+  for(let d=0;d<5;d++)for(let p=0;p<NP[d];p++){const by={};for(const[n,dd]of raw){const c=dd[d].split('|')[p];if(c)(by[c]=by[c]||[]).push(n)}
+    const dup=Object.entries(by).filter(([,x])=>x.length>1);if(!dup.length)continue;const none=[...all].filter(c=>!by[c]);
+    notes.push(`${DN[d]} الحصة ${PN[p]}: `+dup.map(([c,x])=>`${clsTxt(c)} عند ${x.join(' و')}`).join('، ')+(none.length&&none.length<=3?`، ولا معلم عند ${none.map(clsTxt).join(' و')}`:'')+'. راجع الخانة.')}
+  if(quota.length)notes.push('عدد الحصص لا يطابق النصاب المكتوب: '+quota.join('، '));
+  if(late.length)notes.push('حصص بعد نهاية اليوم الدراسي لن تظهر: '+[...new Set(late)].join('، '));
+  if(T.length){const nw=raw.map(x=>x[0]).filter(n=>!T.some(t=>t.n===n)),gone=T.map(t=>t.n).filter(n=>!raw.some(x=>x[0]===n));
+    if(nw.length)notes.push('أسماء جديدة في الجدول: '+nw.join('، '));
+    if(gone.length)notes.push('أسماء خرجت من الجدول، ويبقى انتظارها السابق باسمها القديم: '+gone.join('، '))}
+  return{raw,notes};
 }
 $('pwform').addEventListener('submit',async e=>{e.preventDefault();const o=$('pwold').value,n=$('pwnew').value,n2=$('pwnew2').value,m=$('pwmsg');
   if(n.length<6){m.textContent='كلمة المرور الجديدة 6 أحرف على الأقل';return}if(n!==n2){m.textContent='كلمتا المرور الجديدتان غير متطابقتين';return}if(n===o){m.textContent='اختر كلمة مرور مختلفة عن الحالية';return}
@@ -366,7 +423,7 @@ $('pwform').addEventListener('submit',async e=>{e.preventDefault();const o=$('pw
   catch(err){const c=(err&&err.code)||'';m.textContent=/wrong-password|invalid-credential|invalid-login/.test(c)?'كلمة المرور الحالية غير صحيحة':/too-many-requests/.test(c)?'محاولات كثيرة، حاول بعد قليل':/weak-password/.test(c)?'كلمة المرور الجديدة ضعيفة، اختر أطول منها':'تعذر الحفظ، تحقق من الاتصال وحاول مجدداً'}
   b.disabled=false});
 $('expbtn').addEventListener('click',async()=>{if(!S.adm)return;if(!RAW){$('impmsg').textContent='الجدول لم يُحمّل بعد';return}try{await expSched()}catch(e){$('impmsg').textContent='تعذر تجهيز ملف Excel، تحقق من الاتصال'}});
-$('impf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f||!S.adm)return;$('impmsg').textContent='جارٍ قراءة الملف…';try{const raw=await readSched(f);await S.adm.doc('config/schedule').set({rows:JSON.stringify(raw),at:Date.now()});$('impmsg').textContent='تم رفع الجدول: '+ar(raw.length)+' معلم'}catch(err){$('impmsg').textContent=err&&err.message&&err.message!=='xlsx'?err.message:'تعذر قراءة الملف، تحقق من الاتصال'}e.target.value=''});
+$('impf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f||!S.adm)return;$('impmsg').textContent='جارٍ قراءة الملف…';try{showNotes([]);const{raw,notes}=await readSched(f);S.up=true;await S.adm.doc('config/schedule').set({rows:JSON.stringify(raw),at:Date.now()});$('impmsg').textContent='تم رفع الجدول: '+ar(raw.length)+' معلم';showNotes(notes)}catch(err){$('impmsg').textContent=err&&err.message&&err.message!=='xlsx'?err.message:'تعذر قراءة الملف، تحقق من الاتصال'}e.target.value=''});
 $('rsbtn').addEventListener('click',async()=>{const b=$('rsbtn');if(!S.adm)return;const r=rsSel();if(!r.keys.length&&!r.ab.length)return;
   if(!b.dataset.sure){b.dataset.sure='1';b.textContent=`اضغط مرة ثانية لتأكيد حذف ${ar(r.keys.length)} حصة`;clearTimeout(b._t);b._t=setTimeout(()=>{b.dataset.sure='';b.textContent='تصفير';rsInfo()},5000);return}
   clearTimeout(b._t);b.dataset.sure='';b.disabled=true;b.textContent='جارٍ التصفير…';$('rsmsg').textContent='';
@@ -386,7 +443,7 @@ setDate(ymd(new Date()));
   if(!db){$('dbnote').textContent='الحفظ محلي في هذا الجهاز فقط.';return}
   $('dbnote').textContent='السجل محفوظ في قاعدة البيانات ويظهر من أي جهاز.';
   try{
-    db.doc('config/schedule').onSnapshot(s=>{if(s.exists&&s.data().rows){try{loadSched(JSON.parse(s.data().rows));$('impmsg').textContent='الجدول محمّل: '+ar(T.length)+' معلم';render()}catch(e){}}else{$('admbox').open=true;$('out').innerHTML='<p class="empty">لم يُرفع الجدول بعد. افتح «إعدادات المدير» أسفل الصفحة وارفع ملف schedule.json.</p>'}});
+    db.doc('config/schedule').onSnapshot(s=>{if(s.exists&&s.data().rows){try{loadSched(JSON.parse(s.data().rows));$('impmsg').textContent=(S.up?'تم رفع الجدول: ':'الجدول محمّل: ')+ar(T.length)+' معلم';render()}catch(e){}}else{$('admbox').open=true;$('out').innerHTML='<p class="empty">لم يُرفع الجدول بعد. افتح «إعدادات المدير» أسفل الصفحة وارفع ملف الجدول العام (Excel).</p>'}});
     db.collection('subs').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)return;const m={};S.sid={};for(const s of q.docs){const v=s.data(),k=`${v.date}|${v.absent}|${v.p}`;m[k]={...v};S.sid[k]=s.id}S.subs=m;lsSave();render()});
     db.collection('absent').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)return;const m={};for(const s of q.docs)m[s.id]=[...(s.data().names||[])];S.absent=m;lsSave();render()});
     db.doc('settings/main').onSnapshot(s=>{if(s.exists){S.exempt=[...(s.data().exempt||[])];if(s.data().termStart&&!S._termDoc)S.termStart=s.data().termStart;lsSave();render()}});
