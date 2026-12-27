@@ -141,9 +141,10 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 <p class="fine" id="tallynote"></p>
 
 <details><summary>معلمون مستثنون من الانتظار</summary><p class="fine">من تختاره هنا لا يظهر في قوائم البدلاء (تكليف، ظرف خاص…).</p><div class="exl" id="exl"></div></details>
+<details><summary>معفى من انتظار الحصة الأولى</summary><p class="fine">من تختاره هنا لا يظهر بديلاً في الحصة الأولى فقط، ويبقى متاحاً في بقية الحصص. إن لم يبقَ غير المعفيين ظهر زر «عرضهم للضرورة».</p><div class="exl" id="fxl"></div></details>
 <details id="admbox"><summary>إعدادات المدير</summary><form id="admlock" class="adm"><p class="fine">هذه الإعدادات تؤثر على كل المستخدمين، ولا تُفتح إلا بكلمة مرور المدير.</p><input id="admpw" type="password" autocomplete="off" placeholder="كلمة مرور المدير" dir="ltr" aria-label="كلمة مرور المدير" required><button type="submit" id="admbtn">فتح الإعدادات</button><p class="fine" id="admerr" role="alert"></p></form><div id="admpanel" class="adm" hidden><div class="ts"><label>بداية الترم</label><span class="hp" id="hts"></span></div><p class="fine" id="termnote" role="status" style="margin:0"></p><h4>الجدول</h4><p class="fine">ارفع ملف «الجدول العام» (Excel) بنموذجه المعتمد كما هو: الشعبة ثم الصف مثل <bdi dir=ltr>5-1</bdi>. أو حمّل الجدول الحالي بالنموذج نفسه وعدّل عليه ثم ارفعه، فيتحدث لكل المستخدمين.</p><button type="button" id="expbtn">تحميل الجدول الحالي (Excel)</button><input type="file" id="impf" accept=".xlsx,.json"><p class="fine" id="impmsg" role="status"></p><ul class="fine impn" id="impnote" hidden></ul><h4>تصفير حصص الانتظار</h4><p class="fine">يحذف حصص الانتظار المسجلة فتعود إحصائية المعلمين إلى الصفر. لا يمكن التراجع عن الحذف.</p><div class="rsr"><select id="rsc" aria-label="مدة التصفير"><option value="w">الأسبوع المعروض</option><option value="t">الترم الحالي</option><option value="all">كل السجل</option></select><select id="rtc" aria-label="المعلم"><option value="">كل المعلمين</option></select></div><label class="chk"><input type="checkbox" id="rsab">حذف تسجيل الغياب للمدة نفسها أيضاً</label><p class="fine" id="rsinfo"></p><button type="button" id="rsbtn">تصفير</button><p class="fine" id="rsmsg" role="status"></p><button type="button" id="admclose">قفل الإعدادات</button></div></details>
 <details id="pwbox"><summary>تغيير كلمة المرور</summary><form id="pwform" class="adm"><p class="fine">لحسابك الذي دخلت به: <b id="pwuser" dir="ltr"></b></p><input id="pwold" type="password" autocomplete="current-password" placeholder="كلمة المرور الحالية" aria-label="كلمة المرور الحالية" dir="ltr" required><input id="pwnew" type="password" autocomplete="new-password" placeholder="كلمة المرور الجديدة (6 أحرف على الأقل)" aria-label="كلمة المرور الجديدة" dir="ltr" required><input id="pwnew2" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور الجديدة" aria-label="تأكيد كلمة المرور الجديدة" dir="ltr" required><button type="submit" id="pwbtn">حفظ كلمة المرور الجديدة</button><p class="fine" id="pwmsg" role="status"></p></form></details>
-<details><summary>عن البيانات</summary><p class="fine">الجدول يُرفع من ملف «الجدول العام» (Excel) في إعدادات المدير. ترتيب البدلاء: من يقدّم حصته الأخيرة لنفس الفصل أولاً، ثم الأقل مجموعاً في الأسبوع (النصاب مع حصص الانتظار)، ويتأخر من يصير عنده أربع حصص متتالية. وتُفضَّل الحصة الملاصقة: بعد حصة المعلم أولاً ثم قبلها. لا يأخذ المعلم انتظارين في يوم واحد. التقديم لا يُحسب في مجموع الأسبوع، ومن بلغ مجموعه الحد (٢٠) لا يظهر بقية الأسبوع إلا في التقديم الملاصق، وكذلك من عنده أكثر من ٣ حصص في اليوم. ومن أخذ انتظاراً هذا الأسبوع لا يظهر ما دامت خانة «بلا انتظار هذا الأسبوع» فعالة. هذه الخانات تتغير من شريط الفلاتر، وتعود عند تحديث الصفحة.</p><p class="fine" id="dbnote"></p></details>
+<details><summary>عن البيانات</summary><p class="fine">الجدول يُرفع من ملف «الجدول العام» (Excel) في إعدادات المدير. ترتيب البدلاء: من يقدّم حصته الأخيرة لنفس الفصل أولاً إذا كانت الحصة بين حصصه، ثم الأقل مجموعاً في الأسبوع (النصاب مع حصص الانتظار)، ويتأخر من يصير عنده أربع حصص متتالية. وتُفضَّل الحصة الملاصقة: بعد حصة المعلم أولاً ثم قبلها. ولا أولوية للتقديم الذي يسبق بداية حصص المعلم، ويُرتَّب صاحبه مع غيره ويخضع للخانات مثلهم. وفي آخر حصة من اليوم يُقدَّم من حصته ملاصقة لها إذا كان مجموعه أقل من ١٨. لا يأخذ المعلم انتظارين في يوم واحد. التقديم لا يُحسب في مجموع الأسبوع، ومن بلغ مجموعه الحد (٢٠) لا يظهر بقية الأسبوع إلا في التقديم الملاصق بين حصصه، وكذلك من عنده أكثر من ٣ حصص في اليوم. ومن أخذ انتظاراً هذا الأسبوع لا يظهر ما دامت خانة «بلا انتظار هذا الأسبوع» فعالة. هذه الخانات تتغير من شريط الفلاتر، وتعود عند تحديث الصفحة.</p><p class="fine" id="dbnote"></p></details>
 </main>
 <div class="bar" id="bar"><div class="wrap"><button id="copy">نسخ رسالة الواتساب</button><button id="clr">مسح غياب اليوم</button><button id="logout" type="button" style="flex:0 1 auto">خروج</button></div></div>
 
@@ -172,12 +173,12 @@ const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 
 // state
-let S={date:'',day:0,absent:{},subs:{},exempt:[],termStart:'2026-08-23',tab:'w'};
+let S={date:'',day:0,absent:{},subs:{},exempt:[],first:[],termStart:'2026-08-23',tab:'w'};
 // subs: key `${date}|${absentName}|${p}` -> {date,absent,p,cls,sub}
 let db=null;
 const LS='ihtiyat-v1';
-function lsLoad(){try{const j=JSON.parse(localStorage.getItem(LS)||'{}');S.absent=j.absent||{};S.subs=j.subs||{};S.exempt=j.exempt||[];if(j.termStart)S.termStart=j.termStart}catch(e){}}
-function lsSave(){try{localStorage.setItem(LS,JSON.stringify({absent:S.absent,subs:S.subs,exempt:S.exempt,termStart:S.termStart}))}catch(e){}}
+function lsLoad(){try{const j=JSON.parse(localStorage.getItem(LS)||'{}');S.absent=j.absent||{};S.subs=j.subs||{};S.exempt=j.exempt||[];S.first=j.first||[];if(j.termStart)S.termStart=j.termStart}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify({absent:S.absent,subs:S.subs,exempt:S.exempt,first:S.first,termStart:S.termStart}))}catch(e){}}
 const did=k=>k.replace(/[^\w\u0600-\u06FF-]/g,'_');
 
 async function saveSub(k,v){
@@ -196,7 +197,7 @@ function openAdm(){const x=$('admbox');x.open=true;x.scrollIntoView({behavior:'s
 function absOf(date){return [...new Set([...(S.absent[date]||[]),...Object.values(S.subs).filter(v=>v.date===date).map(v=>v.absent)])].filter(n=>T.some(x=>x.n===n))}
 async function saveExempt(){
   lsSave();
-  if(db){try{await db.doc('settings/main').set({exempt:S.exempt})}catch(e){}}
+  if(db){try{await db.doc('settings/main').set({exempt:S.exempt,first:S.first})}catch(e){}}
 }
 
 // تنبيه تحت «بداية الترم»: التاريخ الذي لم يأتِ بعد يفرغ إحصائية الترم
@@ -243,12 +244,14 @@ function candidates(abs,p,cls){
     let run=1,i=p-1;while(bz(i)){run++;i--}i=p+1;while(bz(i)){run++;i++}
     let near=9;for(let i=0;i<NP[d];i++)if(i!==p&&busy(i))near=Math.min(near,Math.abs(i-p));
     const same=t.s.some(dd=>dd.includes(cls)),adj=busy(p-1)?0:busy(p+1)?1:2, // 0: الانتظار بعد حصته مباشرة (الأفضل)، 1: قبلها، 2: غير ملاصق
-      adv=lp>=0&&adj<2,rank=lp>=0?adj:run>=4?4:3;
+      gain=lp>=0&&[...Array(p).keys()].some(i=>busy(i)), // التقديم في صالحه: الحصة بين حصصه، فيملأ فراغاً وينصرف أبكر. غير ذلك (ومنه الأولى) لا أولوية له ولا استثناء من الخانات
+      adv=gain&&adj<2,
+      rank=gain?adj:(p===LP&&(adj||tot>=18)?2:0)+(run>=4?4:3); // آخر حصة في اليوم: الملاصق قبل غيره حتى لا ينتظر المعلم بلا حصة، إلا من مجموعه ١٨ فأكثر فيُرتَّب مع غير الملاصقين
     const sc=-10*wk-6*(load+tsub)+(same?12:0)-(run>=4?40:run===3?12:0)-5*(near-1)-3*tm;
-    out.push({adj,adv,rank,tot,lp,near,tm,n:t.n,load,tsub,wk,run,same,sc,w:t.w,strip:stripOf(t,d,p)});
+    out.push({f1:p===0&&S.first.includes(t.n),adj,adv,rank,tot,lp,near,tm,n:t.n,load,tsub,wk,run,same,sc,w:t.w,strip:stripOf(t,d,p)});
   }
-  // الترتيب: التقديم أولاً (بعد حصته، ثم قبلها، ثم غير الملاصق)، ثم الأقل مجموعاً في الأسبوع (ويتأخر من يصير عنده ٤ متتالية)، وعند التساوي يُفضَّل الملاصق ثم القواعد الأخرى
-  return out.sort((a,b)=>a.tsub-b.tsub||a.rank-b.rank||a.tot-b.tot||a.adj-b.adj||b.sc-a.sc||a.n.localeCompare(b.n,'ar'));
+  // الترتيب: التقديم أولاً إذا كانت الحصة بين حصص المعلم (بعد حصته، ثم قبلها، ثم غير الملاصق)، ثم الأقل مجموعاً في الأسبوع (ويتأخر من يصير عنده ٤ متتالية)، وعند التساوي يُفضَّل الملاصق ثم القواعد الأخرى
+  return out.sort((a,b)=>a.f1-b.f1||a.tsub-b.tsub||a.rank-b.rank||a.tot-b.tot||a.adj-b.adj||b.sc-a.sc||a.n.localeCompare(b.n,'ar'));
 }
 
 function stripOf(t,d,p){const today=S.date;let h='';for(let i=0;i<NP[d];i++){const c=t.s[d][i];const sb=Object.values(S.subs).find(v=>v.date===today&&v.sub===t.n&&v.p===i);if(i===p)h+=`<span class="cur">${ar(i+1)}</span>`;else if(c)h+=`<span class="on">${ar(c)}</span>`;else if(sb)h+=`<span class="sb">انتظ</span>`;else h+=`<span>${ar(i+1)}</span>`}return `<div class="strip" aria-label="جدول اليوم">${h}</div>`}
@@ -278,9 +281,9 @@ function render(){
         let body;
         if(v)body=`<div class="done"><span>البديل: ${esc(v.sub)}${v.last>=0?` · تقديم ${PN[v.last]}`:''}</span><button type="button" data-un="${esc(k)}">تغيير</button></div>`;
         else{
-          const all0=candidates(n,p,c),nw=F.nowk,off=l=>{F.nowk=false;const r=l.some(x=>pass(x,c));F.nowk=nw;return r},all=twice[k]?all0:all0.filter(x=>!x.tsub),cs=all.filter(x=>pass(x,c)||(twice[k]&&x.tsub&&off([x]))),wkf=!cs.length&&nw&&off(all),two=!cs.length&&!wkf&&!twice[k]&&off(all0.filter(x=>x.tsub)),hid=all.length-cs.length,lim=shown[k]?cs.length:5;
-          body=`<div class="cands">`+cs.slice(0,lim).map(x=>`<button type="button" class="cand" data-k="${esc(k)}" data-s="${esc(x.n)}" data-p="${p}" data-c="${esc(c)}" data-l="${x.lp}"><span class="top"><span class="nm${x.tot>=20?' hv':''}">${esc(x.n)}</span><span class="tags">${x.lp>=0?`<span class="tag${x.adv?' good':''}">تقديم ${PN[x.lp]}${x.adv?'':' (غير ملاصقة)'}</span>`:''}${x.adj<2?`<span class="tag good">ملاصقة ${x.adj?'قبل':'بعد'} حصته</span>`:''}<span class="tag${x.tot>=20?' heavy':''}">${ar(x.tot)} بالأسبوع${x.tot>x.w?` (نصابه ${ar(x.w)})`:''}</span>${x.lp<0&&x.same?'<span class="tag good">يدرّس الفصل</span>':''}<span class="tag">${ar(x.load+x.tsub)} اليوم</span>${x.tsub?`<span class="tag warn">${ar(x.tsub)} انتظار اليوم</span>`:''}<span class="tag${x.wk?' warn':''}">${ar(x.wk)} انتظار هذا الأسبوع</span><span class="tag">${ar(x.tm)} انتظار بالترم</span>${x.run>=3?`<span class="tag warn">${ar(x.run)} متتالية</span>`:''}</span></span>${x.strip}</button>`).join('')+`</div>`+
-          (cs.length>lim?`<button type="button" class="more" data-more="${esc(k)}">عرض الكل (${ar(cs.length)})</button>`:'')+(cs.length?'':`<p class="fine">${wkf?'كل المتاحين في هذه الحصة أخذوا انتظاراً هذا الأسبوع. <button type="button" class="more" data-f="nowk">إيقاف «بلا انتظار هذا الأسبوع»</button>':two?'كل المتاحين في هذه الحصة أخذوا انتظاراً اليوم.':all.length?'لا أحد يطابق الفلاتر.':'لا يوجد معلم متاح في هذه الحصة.'}${two?` <button type="button" class="more" data-two="${esc(k)}">عرضهم للضرورة</button>`:''}</p>`)+(hid?`<p class="fine">أخفت الفلاتر ${ar(hid)} معلم. <button type="button" class="more" data-freset="1">إلغاء الفلاتر</button></p>`:'');
+          const all0=candidates(n,p,c),nw=F.nowk,off=l=>{F.nowk=false;const r=l.some(x=>pass(x,c));F.nowk=nw;return r},all=twice[k]?all0:all0.filter(x=>!x.tsub&&!x.f1),cs=all.filter(x=>pass(x,c)||(twice[k]&&(x.tsub||x.f1)&&off([x]))),wkf=!cs.length&&nw&&off(all),two=!cs.length&&!wkf&&!twice[k]&&off(all0.filter(x=>x.tsub||x.f1)),hid=all.length-cs.length,lim=shown[k]?cs.length:5;
+          body=`<div class="cands">`+cs.slice(0,lim).map(x=>`<button type="button" class="cand" data-k="${esc(k)}" data-s="${esc(x.n)}" data-p="${p}" data-c="${esc(c)}" data-l="${x.lp}"><span class="top"><span class="nm${x.tot>=20?' hv':''}">${esc(x.n)}</span><span class="tags">${x.lp>=0?`<span class="tag${x.adv?' good':''}">تقديم ${PN[x.lp]}${x.adj<2?'':' (غير ملاصقة)'}</span>`:''}${x.adj<2?`<span class="tag good">ملاصقة ${x.adj?'قبل':'بعد'} حصته</span>`:''}<span class="tag${x.tot>=20?' heavy':''}">${ar(x.tot)} بالأسبوع${x.tot>x.w?` (نصابه ${ar(x.w)})`:''}</span>${x.lp<0&&x.same?'<span class="tag good">يدرّس الفصل</span>':''}<span class="tag">${ar(x.load+x.tsub)} اليوم</span>${x.f1?'<span class="tag warn">معفى من الأولى</span>':''}${x.tsub?`<span class="tag warn">${ar(x.tsub)} انتظار اليوم</span>`:''}<span class="tag${x.wk?' warn':''}">${ar(x.wk)} انتظار هذا الأسبوع</span><span class="tag">${ar(x.tm)} انتظار بالترم</span>${x.run>=3?`<span class="tag warn">${ar(x.run)} متتالية</span>`:''}</span></span>${x.strip}</button>`).join('')+`</div>`+
+          (cs.length>lim?`<button type="button" class="more" data-more="${esc(k)}">عرض الكل (${ar(cs.length)})</button>`:'')+(cs.length?'':`<p class="fine">${wkf?'كل المتاحين في هذه الحصة أخذوا انتظاراً هذا الأسبوع. <button type="button" class="more" data-f="nowk">إيقاف «بلا انتظار هذا الأسبوع»</button>':two?p?'كل المتاحين في هذه الحصة أخذوا انتظاراً اليوم.':'لم يبقَ إلا معفى من الحصة الأولى أو من أخذ انتظاراً اليوم.':all.length?'لا أحد يطابق الفلاتر.':'لا يوجد معلم متاح في هذه الحصة.'}${two?` <button type="button" class="more" data-two="${esc(k)}">عرضهم للضرورة</button>`:''}</p>`)+(hid?`<p class="fine">أخفت الفلاتر ${ar(hid)} معلم. <button type="button" class="more" data-freset="1">إلغاء الفلاتر</button></p>`:'');
         }
         const u=v?null:Object.values(S.subs).find(x=>x.date===date&&x.cls===c&&x.last>=0&&x.p!==p);const un=u?`<p class="fine">${PN[u.last]} لهذا الفصل مقدَّمة للحصة ${PN[u.p]} (أ. ${esc(u.sub)})، فلا تقديم في هذه الحصة.</p>`:'';
         return `<div class="per"><div class="ph"><b>الحصة ${PN[p]}</b><span class="cls">${clsTxt(c)}</span></div>${un}${body}</div>`;
@@ -301,13 +304,14 @@ function render(){
   $('tallynote').textContent=(tw?`من ${fd(wf0)} إلى ${fd(wt0)}`:`منذ ${fd(S.termStart)}`)+` · المجموع ${ar(tot)} حصة · ${ar(Math.max(0,zero))} معلم بلا انتظار`;
   rsInfo();
   $('exl').innerHTML=T.map((t,i)=>`<label><input type="checkbox" data-ex="${i}" ${S.exempt.includes(t.n)?'checked':''}>${esc(t.n)}</label>`).join('');
+  $('fxl').innerHTML=T.map((t,i)=>`<label><input type="checkbox" data-fx="${i}" ${S.first.includes(t.n)?'checked':''}>${esc(t.n)}</label>`).join('');
 }
 
 // رسالة واحدة لكل غائبي اليوم، مجمّعة تحت اسم كل غائب. النجوم تجعل الخط عريضاً في واتساب
 function msg(){
   const date=S.date,d=S.day,out=[];
   for(const n of absOf(date)){
-    const ls=T.find(x=>x.n===n).s[d].map((c,p)=>{if(!c||p>=NP[d])return'';const v=S.subs[`${date}|${n}|${p}`];return `▪️ ${PN[p]} (${ar(c)}): ${v?v.sub+(v.last>=0?` – تقديم ${PN[v.last]}`:''):'لم يُحدد'}`}).filter(Boolean);
+    const ls=T.find(x=>x.n===n).s[d].map((c,p)=>{if(!c||p>=NP[d])return'';const v=S.subs[`${date}|${n}|${p}`];if(!v&&p===NP[d]-1)return'';return `▪️ ${PN[p]} (${ar(c)}): ${v?v.sub+(v.last>=0?` – تقديم ${PN[v.last]}`:''):'لم يُحدد'}`}).filter(Boolean);
     if(ls.length)out.push(`🔴 *المعلم الغائب: ${n}*\n`+ls.join('\n'));
   }
   if(!out.length)return'';
@@ -323,7 +327,7 @@ function suggest(){
 }
 
 document.addEventListener('click',async e=>{
-  const b=e.target.closest('button,input[data-ex]');if(!b)return;
+  const b=e.target.closest('button,input[data-ex],input[data-fx]');if(!b)return;
   if(b.dataset.unlock){openAdm();return}
   if(locked()&&(b.dataset.add||b.dataset.rm||b.dataset.k||b.dataset.un||b.id==='clr')){render();openAdm();return}
   if(b.dataset.d){const x=parse(S.date);x.setDate(x.getDate()-x.getDay()+(+b.dataset.d));setDate(ymd(x))}
@@ -339,6 +343,7 @@ document.addEventListener('click',async e=>{
   else if(b.dataset.two){twice[b.dataset.two]=1;render()}
   else if(b.dataset.more){shown[b.dataset.more]=1;render()}
   else if(b.dataset.ex){const n=T[+b.dataset.ex].n;S.exempt=b.checked?[...S.exempt,n]:S.exempt.filter(x=>x!==n);saveExempt();render()}
+  else if(b.dataset.fx){const n=T[+b.dataset.fx].n;S.first=b.checked?[...S.first,n]:S.first.filter(x=>x!==n);saveExempt();render()}
   else if(b.id==='copy'){try{await navigator.clipboard.writeText(msg());b.textContent='تم النسخ ✓';setTimeout(()=>b.textContent='نسخ رسالة الواتساب',1500)}catch(_){b.textContent='انسخ النص من الأسفل يدوياً'}}
   else if(b.id==='clr'){if(b.dataset.sure){const ab=S.absent[S.date]||[];for(const k of Object.keys(S.subs))if(k.startsWith(S.date+'|'))saveSub(k,null);S.absent[S.date]=[];b.dataset.sure='';b.textContent='مسح غياب اليوم';render();saveAbsent()}else{b.dataset.sure='1';b.textContent='اضغط مرة ثانية للتأكيد';setTimeout(()=>{b.dataset.sure='';b.textContent='مسح غياب اليوم'},3000)}}
 });
@@ -451,7 +456,7 @@ setDate(ymd(new Date()));
     db.doc('config/schedule').onSnapshot(s=>{if(s.exists&&s.data().rows){try{loadSched(JSON.parse(s.data().rows));$('impmsg').textContent=(S.up?'تم رفع الجدول: ':'الجدول محمّل: ')+ar(T.length)+' معلم';render()}catch(e){}}else{$('admbox').open=true;$('out').innerHTML='<p class="empty">لم يُرفع الجدول بعد. افتح «إعدادات المدير» أسفل الصفحة وارفع ملف الجدول العام (Excel).</p>'}});
     db.collection('subs').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)return;const m={};S.sid={};for(const s of q.docs){const v=s.data(),k=`${v.date}|${v.absent}|${v.p}`;m[k]={...v};S.sid[k]=s.id}S.subs=m;lsSave();render()});
     db.collection('absent').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)return;const m={};for(const s of q.docs)m[s.id]=[...(s.data().names||[])];S.absent=m;lsSave();render()});
-    db.doc('settings/main').onSnapshot(s=>{if(s.exists){S.exempt=[...(s.data().exempt||[])];if(s.data().termStart&&!S._termDoc)S.termStart=s.data().termStart;lsSave();render()}});
+    db.doc('settings/main').onSnapshot(s=>{if(s.exists){S.exempt=[...(s.data().exempt||[])];S.first=[...(s.data().first||[])];if(s.data().termStart&&!S._termDoc)S.termStart=s.data().termStart;lsSave();render()}});
     db.doc('settings/term').onSnapshot(s=>{if(s.exists&&s.data().termStart){S._termDoc=true;S.termStart=s.data().termStart;lsSave();render()}});
   }catch(e){}
 })();
